@@ -9,9 +9,9 @@ import { absoluteUrl } from "@/lib/site-url"
 import { cn } from "@/lib/utils"
 import DemoBookingTracker from "@/components/demo-booking-tracker"
 import Fonts from "@/components/fonts"
+import { MixpanelPageTracking } from "@/components/mixpanel-page-tracking"
 import PreviewWarning from "@/components/preview-warning"
 import Scripts, { GTM_ID } from "@/components/scripts"
-import { SegmentPageTracking } from "@/components/segment-page-tracking"
 import UtmForwarder from "@/components/utm-forwarder"
 
 const inter = Inter({
@@ -55,7 +55,7 @@ async function WebsiteLayoutShell({
         )}
       >
         <Suspense fallback={null}>
-          <SegmentPageTracking />
+          <MixpanelPageTracking />
         </Suspense>
         <UtmForwarder />
         <DemoBookingTracker />
