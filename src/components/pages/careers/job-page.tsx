@@ -2,6 +2,7 @@ import {
   type ICareerJobContentBlock,
   type ICareerJobDetail,
 } from "@/types/careers"
+import { Button } from "@/components/ui/button"
 import { Link } from "@/components/ui/link"
 import DynamicIcon from "@/components/dynamic-icon"
 
@@ -98,12 +99,9 @@ function CareerJobPage({ job }: CareerJobPageProps) {
             <span className="size-1.5 rounded-full bg-gray-5" aria-hidden />
             <span>{job.hours}</span>
           </div>
-          <a
-            className="mt-9 inline-flex h-9.5 items-center justify-center rounded-sm bg-white px-5 text-xs leading-none font-medium tracking-normal text-black uppercase transition-colors duration-300 hover:bg-secondary-foreground"
-            href="#apply"
-          >
-            Apply now
-          </a>
+          <Button className="mt-9" asChild>
+            <a href="#apply">Apply now</a>
+          </Button>
         </aside>
 
         <div className="min-w-0">

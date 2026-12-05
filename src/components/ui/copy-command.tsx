@@ -35,9 +35,9 @@ const copyCommandVariants = cva(
     variants: {
       variant: {
         default:
-          "h-10 gap-4 border-border bg-background pl-3 text-sm tracking-tight text-muted-foreground transition-colors lg:h-11",
+          "h-11.5 gap-4 border-border bg-background pl-3 text-sm tracking-tight text-muted-foreground transition-colors",
         highlighted:
-          "relative z-10 h-11 gap-4 border-white/50 bg-background pr-1 pl-5 text-white transition-none focus-within:ring-2 focus-within:ring-white/30 lg:h-11",
+          "relative z-10 h-11.5 gap-4 border-white/50 bg-background pr-1 pl-5 text-white transition-none focus-within:ring-2 focus-within:ring-white/30",
       },
     },
     defaultVariants: {

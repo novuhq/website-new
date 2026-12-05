@@ -21,12 +21,7 @@ function ChannelHero({ channel }: { channel: IChannelPageData }) {
           {channel.hero.subheading}
         </p>
         <div className="mt-8 flex w-full flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-5">
-          <Button
-            size="none"
-            variant="default"
-            className="h-11 shrink-0 rounded-md px-5 text-base leading-none font-medium tracking-[-0.025em] normal-case"
-            asChild
-          >
+          <Button size="lg" variant="default" className="shrink-0" asChild>
             <NextLink
               href={ROUTE.connect}
               data-click-location="channel_hero"

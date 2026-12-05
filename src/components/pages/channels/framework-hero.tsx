@@ -39,9 +39,9 @@ function FrameworkHero({ combo }: { combo: IChannelFrameworkCombo }) {
         </p>
         <div className="mt-8 flex w-full flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-5">
           <Button
-            size="none"
+            size="lg"
             variant="default"
-            className="h-11 w-full shrink-0 rounded-md px-5 text-base leading-none font-medium tracking-tight normal-case sm:w-fit"
+            className="w-full shrink-0 sm:w-fit"
             asChild
           >
             <NextLink

@@ -46,7 +46,7 @@ function Hero() {
               data-click-location="copilot_hero"
               data-click-text="start_building_for_free"
             >
-              start building for free
+              Start building for free
             </NextLink>
           </Button>
           <Button

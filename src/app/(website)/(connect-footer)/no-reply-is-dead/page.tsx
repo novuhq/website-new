@@ -58,9 +58,9 @@ export default function NoReplyIsDeadPage() {
 
               <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-center lg:justify-start">
                 <Button
-                  size="none"
+                  size="lg"
                   variant="default"
-                  className="h-11 w-full max-w-xs rounded-md px-5 text-base leading-none font-medium tracking-tight normal-case sm:w-auto"
+                  className="w-full max-w-xs sm:w-auto"
                   asChild
                 >
                   <NextLink

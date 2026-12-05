@@ -308,11 +308,7 @@ function Features({
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4 lg:mt-7">
               {activeItem.action ? (
-                <Button
-                  className="h-11 w-full px-5 text-base leading-none font-medium tracking-tight normal-case sm:w-auto"
-                  size="none"
-                  asChild
-                >
+                <Button className="w-full sm:w-auto" size="lg" asChild>
                   <Link href={activeItem.action.href}>
                     {activeItem.action.label}
                   </Link>
@@ -320,9 +316,9 @@ function Features({
               ) : activeItem.availability === "live" && activeItem.prompt ? (
                 <>
                   <CopyPromptButton
-                    className="h-11 w-full px-5 text-base leading-none font-medium tracking-tight normal-case sm:max-w-39 [&_svg]:size-3.5"
+                    className="w-full sm:max-w-39 [&_svg]:size-3.5"
                     key={activeItem.key}
-                    size="none"
+                    size="lg"
                     resetInterval={2000}
                     value={activeItem.prompt}
                     copiedMessage={`${activeItem.label} prompt copied to clipboard`}

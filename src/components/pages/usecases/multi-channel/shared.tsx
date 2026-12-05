@@ -67,12 +67,8 @@ export function ActionButton({
   return (
     <Button
       asChild
-      className={cn(
-        "h-11 w-full px-5 text-base leading-none font-medium tracking-[-0.025em] normal-case sm:w-fit",
-        variant === "secondary" && "border-gray-30 text-white",
-        className
-      )}
-      size="none"
+      className={cn("w-full sm:w-fit", className)}
+      size="lg"
       variant={variant === "primary" ? "default" : "outline-transparent"}
     >
       {isExternal ? (

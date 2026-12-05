@@ -20,6 +20,9 @@ import {
   type MotionValue,
 } from "motion/react"
 
+import { cn } from "@/lib/utils"
+import { buttonVariants } from "@/components/ui/button"
+
 const MANIFESTO_WIDTH = 832
 const DESKTOP_PADDING = 40
 const MAX_BLUR = 6
@@ -432,7 +435,10 @@ function Manifesto({ url }: { url: string }) {
                 </div>
 
                 <a
-                  className="pointer-events-auto relative z-10 mt-16 inline-flex h-12 origin-top items-center justify-center rounded-md border border-[#534B5D] bg-[linear-gradient(218.095deg,rgba(176,166,191,0.06)_8.6198%,rgba(176,166,191,0.03)_113.79%)] px-6 text-center text-sm leading-none font-medium whitespace-nowrap text-white uppercase transition-colors hover:border-[#766C85] focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:outline-none"
+                  className={cn(
+                    buttonVariants({ variant: "secondary", size: "lg" }),
+                    "pointer-events-auto z-10 mt-16 origin-top"
+                  )}
                   href={shareUrl}
                   target="_blank"
                   rel="noopener noreferrer"

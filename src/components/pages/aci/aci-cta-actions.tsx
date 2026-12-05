@@ -51,7 +51,6 @@ function AciCtaActions() {
           rel="noopener noreferrer"
           data-click-location="aci_cta"
           data-click-text="open_prompt_in_claude"
-          className="uppercase"
         >
           <Image
             src={claudeIcon}
@@ -61,7 +60,7 @@ function AciCtaActions() {
             className="mr-2.5 opacity-70"
             aria-hidden
           />
-          copy prompt to claude
+          Copy prompt to Claude
         </NextLink>
       </Button>
     </div>

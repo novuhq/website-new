@@ -124,12 +124,7 @@ export function HowItWorks() {
                   {step.body}
                 </p>
                 {step.cta ? (
-                  <Button
-                    size="none"
-                    variant="default"
-                    className="mt-6 h-11 rounded-md px-5 text-base leading-none font-medium tracking-tight normal-case"
-                    asChild
-                  >
+                  <Button size="lg" variant="default" className="mt-6" asChild>
                     <NextLink
                       href={step.cta.href}
                       target={step.cta.openInNewTab ? "_blank" : undefined}

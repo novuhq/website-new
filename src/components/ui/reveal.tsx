@@ -1,6 +1,7 @@
 "use client"
 
 import {
+  isValidElement,
   useEffect,
   useRef,
   useState,
@@ -49,6 +50,11 @@ function Reveal({
     )
     return () => window.clearTimeout(timeout)
   }, [entrance, delay])
+
+  // Slot renders nothing when its child is not a plain element yet, which
+  // happens to server-rendered children that are still streaming in. Showing
+  // the child without the entrance beats dropping it.
+  if (asChild && !isValidElement(props.children)) return props.children
 
   const Comp = asChild ? Slot : "div"
 

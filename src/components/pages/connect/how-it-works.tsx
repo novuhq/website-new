@@ -194,12 +194,7 @@ function StaticStepItem({
 
 function ConnectAgentButton() {
   return (
-    <Button
-      variant="default"
-      size="lg"
-      className="h-12 overflow-visible rounded-md px-5 py-4.25 text-sm leading-none font-medium tracking-normal uppercase"
-      asChild
-    >
+    <Button variant="default" size="lg" asChild>
       <NextLink
         href={ROUTE.connectApp}
         target="_blank"

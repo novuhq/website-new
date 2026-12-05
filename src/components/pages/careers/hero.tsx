@@ -1,6 +1,8 @@
 import Image from "next/image"
 import bgLight from "@/images/pages/careers/light.png"
 
+import { Button } from "@/components/ui/button"
+
 function Hero() {
   return (
     <section className="relative px-5 pt-34 pb-20 md:px-8 md:pt-43 md:pb-30 lg:pt-34 lg:pb-40">
@@ -24,12 +26,9 @@ function Hero() {
           Join the team creating open-source notification infrastructure for
           developers, product teams, and the millions of users they reach.
         </p>
-        <a
-          className="mt-9 inline-flex h-9.5 items-center justify-center rounded-sm bg-white px-5 text-xs leading-none font-medium tracking-normal text-black uppercase transition-colors duration-300 hover:bg-secondary-foreground"
-          href="#apply"
-        >
-          See open roles
-        </a>
+        <Button className="mt-9" asChild>
+          <a href="#apply">See open roles</a>
+        </Button>
       </div>
     </section>
   )
