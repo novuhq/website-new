@@ -346,13 +346,25 @@ export const HOME_NOVU_NOTIFY_ITEMS = [
 ]
 
 export const HOME_FEATURED_CUSTOMERS = {
-  title: "How engineering teams ship faster with Novu",
+  title: "Teams that stopped building it in-house",
   linkText: "See all customers",
   caseStudyLinkText: "Read case study",
+  previousLabel: "Previous customer stories",
+  nextLabel: "Next customer stories",
+  // Closing slot in the row; the plan details match the free tier on /pricing.
+  signUpCard: {
+    title: "Your team could be next",
+    description: "Start free with 10,000 workflow runs a month.",
+    linkText: "Start for free",
+    linkDescription: "No credit card required",
+    href: ROUTE.dashboardV2SignUp,
+  },
+  // Outcomes are summarized from each linked case study.
   items: [
     {
       company: "Unified",
       href: "/customers/unified/",
+      outcome: "From homegrown to enterprise-ready",
       quote:
         "Novu’s UI lets us handle configuration without reinventing the wheel, that's a huge savings on development and maintenance",
       authorName: "Tin Nguyen",
@@ -360,49 +372,142 @@ export const HOME_FEATURED_CUSTOMERS = {
       logo: "unified" as const,
     },
     {
+      company: "Ebury",
+      href: "/customers/ebury-story/",
+      outcome: "Product managers ship flows without engineers",
+      quote: "It went from days of work to just a couple of hours",
+      authorName: "Leandro Gomes",
+      authorPosition: "Engineering Manager",
+      logo: "ebury" as const,
+    },
+    {
+      company: "Tenderd",
+      href: "/customers/tenderd/",
+      outcome: "90%+ of notifications fully automated",
+      quote:
+        "Novu makes it super easy to create and manage flows so we can focus on building value for our users",
+      authorName: "Rick Van Hek",
+      authorPosition: "Engineering Manager",
+      logo: "tenderd" as const,
+    },
+    {
+      company: "Deriv",
+      href: "/customers/deriv/",
+      outcome: "Days of effort, now done in hours",
+      quote:
+        "Implementing new notifications is centralized, secure, and straightforward. It helps us focus on our core business and ship fast",
+      authorName: "Denis Safiullin",
+      authorPosition: "Backend Team Lead",
+      logo: "deriv" as const,
+    },
+    {
+      company: "Vitruvi",
+      href: "/customers/vitruvi/",
+      outcome: "One of the most-used features in under two months",
+      quote:
+        "Novu’s flexibility let us handle some strange edge cases easily, and it was a lot cheaper than other options",
+      authorName: "David Buss",
+      authorPosition: "Technical Lead",
+      logo: "vitruvi" as const,
+    },
+    {
       company: "Veritext AI Partners",
       href: "/customers/veritext/",
+      outcome: "Stored procedures and triggers, replaced by code",
       quote: "Novu is already working successfully across multiple teams",
       authorName: "Jared Millman",
       authorPosition: "Software Engineer",
       logo: "veritext" as const,
     },
-    {
-      company: "Deriv",
-      href: "/customers/deriv/",
-      quote:
-        "Implementing new notifications is centralized, secure, and straightforward. It helps us focus on our core business and ship fast",
-      authorName: "Denis Safiullin",
-      authorPosition: "Deriv Backend Team Lead",
-      logo: "deriv" as const,
-    },
   ],
 }
 
 export const HOME_COMPLIANCE = {
-  title: "Built for enterprise environments",
+  eyebrow: "#1 open-source notification infrastructure on GitHub",
+  title: "Built to clear your security review",
   description:
-    "Open source, self-hosted, or fully managed. Choose the deployment model that fits your security, compliance, and operational requirements.",
-  items: [
+    "Audited, open source, and deployable anywhere: on Novu Cloud, beside your stack, or entirely inside your own.",
+  // Short labels orbiting the trust core.
+  certifications: ["SOC 2", "ISO 27001", "GDPR", "HIPAA"],
+  // Novu Cloud regions, as listed in the pricing FAQ.
+  regions: {
+    everyPlan: [
+      { code: "US", name: "United States" },
+      { code: "EU", name: "European Union" },
+    ],
+    enterprise: [
+      { code: "UK", name: "United Kingdom" },
+      { code: "SG", name: "Singapore" },
+      { code: "AU", name: "Australia" },
+      { code: "JP", name: "Japan" },
+      { code: "KR", name: "South Korea" },
+    ],
+  },
+  features: [
     {
-      question: "Compliance",
-      answer:
-        "Meet enterprise requirements with security and governance designed for regulated environments.",
+      icon: "certified",
+      title: "Certified and audited",
+      description:
+        "Independently audited and pen-tested regularly. Reports are in our Trust Center.",
     },
     {
-      question: "Self-hosted",
-      answer:
-        "Deploy in your own infrastructure or private cloud while keeping full control over your data.",
+      icon: "residency",
+      title: "Data residency",
+      description:
+        "US and EU on every plan. Five more regions, or your own VPC, on Enterprise.",
     },
     {
-      question: "Open source",
-      answer:
-        "Build on a transparent, extensible foundation backed by an active open-source community.",
+      icon: "access",
+      title: "Identity and access",
+      description:
+        "SSO over SAML or OIDC, SCIM directory sync, and role-based access.",
+    },
+    {
+      icon: "audit",
+      title: "Audit logs and SLAs",
+      description:
+        "Full audit trails, a 99.9% uptime SLA, and a private Slack channel with our team.",
     },
   ],
-}
+  deployments: [
+    {
+      key: "cloud",
+      title: "Novu Cloud",
+      summary:
+        "Nothing to run or patch. Certified, multi-region, and covered by our SLA.",
+    },
+    {
+      key: "hybrid",
+      title: "Cloud + Framework",
+      summary:
+        "Workflows and sensitive data stay in your code. Novu Cloud handles delivery.",
+    },
+    {
+      key: "self-hosted",
+      title: "Self-hosted",
+      summary: "Run the full stack in your own VPC, private cloud, or on-prem.",
+    },
+  ],
+  stats: {
+    messages: {
+      value: 1.5,
+      decimals: 1,
+      suffix: "B",
+      label: "Messages delivered last month",
+    },
+    stars: {
+      label: "GitHub stars, top 0.1% of repos",
+    },
+    contributors: {
+      value: 370,
+      decimals: 0,
+      suffix: "+",
+      label: "Open-source contributors",
+    },
+  },
+} as const
 
-// Mirrors the certification logos rendered by components/pages/home/compliance.tsx.
+// Long form of HOME_COMPLIANCE.certifications, for the markdown version of the page.
 export const HOME_COMPLIANCE_CERTIFICATIONS = [
   "SOC 2 Type II certification",
   "ISO 27001 certification",
@@ -411,7 +516,7 @@ export const HOME_COMPLIANCE_CERTIFICATIONS = [
 ]
 
 export const HOME_FAQ = {
-  title: "Frequently asked questions",
+  title: "Questions, answered",
   accordion: {
     items: [
       {

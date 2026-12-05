@@ -56,7 +56,7 @@ export async function getHomeBody() {
     bulletList(
       HOME_FEATURED_CUSTOMERS.items.map(
         (item) =>
-          `“${item.quote}” — ${item.authorName}, ${item.authorPosition} at ${item.company}`
+          `${item.company}: ${item.outcome}. “${item.quote}” — ${item.authorName}, ${item.authorPosition} at ${item.company}`
       )
     ),
     formatMarkdownLink(
@@ -90,11 +90,17 @@ export async function getHomeBody() {
     section(HOME_CONNECT_STACK.title, [HOME_CONNECT_STACK.description]),
     featuredCustomersSection,
     section(HOME_COMPLIANCE.title, [
-      HOME_COMPLIANCE.description,
+      `${HOME_COMPLIANCE.eyebrow}. ${HOME_COMPLIANCE.description}`,
       itemSections(
-        HOME_COMPLIANCE.items.map((item) => ({
-          title: item.question,
-          description: item.answer,
+        HOME_COMPLIANCE.features.map((item) => ({
+          title: item.title,
+          description: item.description,
+        }))
+      ),
+      itemSections(
+        HOME_COMPLIANCE.deployments.map((item) => ({
+          title: item.title,
+          description: item.summary,
         }))
       ),
       bulletList(HOME_COMPLIANCE_CERTIFICATIONS),

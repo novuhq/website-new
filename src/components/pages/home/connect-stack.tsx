@@ -12,6 +12,7 @@ import {
   buildFrameworkChannelConnectPrompt,
 } from "@/lib/connect-prompt"
 import { cn } from "@/lib/utils"
+import { Reveal } from "@/components/ui/reveal"
 import { SelectField } from "@/components/ui/select-field"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
@@ -85,35 +86,40 @@ function ConnectStack({
             "max-w-176 gap-8 lg:max-w-176 lg:grid-cols-1 lg:gap-8 lg:px-0 2xl:grid-cols-1 2xl:gap-8"
         )}
       >
-        <header
-          className={cn(
-            "flex max-w-160 flex-col lg:pt-8",
-            isCompact && "max-w-full lg:pt-0"
-          )}
-        >
-          <h2
+        <Reveal asChild>
+          <header
             className={cn(
-              "text-[1.75rem] leading-[1.125] font-normal tracking-tighter text-foreground md:text-[2.5rem] md:leading-[1.125] md:tracking-plus-tight",
-              isCompact &&
-                "md:text-[2rem] md:leading-[1.125] md:tracking-[-0.04em]"
+              "flex max-w-160 flex-col lg:pt-8",
+              isCompact && "max-w-full lg:pt-0"
             )}
           >
-            {title}
-          </h2>
-          {description && (
-            <p
+            <h2
               className={cn(
-                "mt-4 max-w-160 text-base leading-snug tracking-tight text-pretty text-gray-70 md:text-xl md:leading-normal md:tracking-tighter",
+                "text-[1.75rem] leading-[1.125] font-normal tracking-tighter text-foreground md:text-[2.5rem] md:leading-[1.125] md:tracking-plus-tight",
                 isCompact &&
-                  "max-w-151.5 tracking-tighter text-gray-80 md:text-base md:leading-snug"
+                  "md:text-[2rem] md:leading-[1.125] md:tracking-[-0.04em]"
               )}
             >
-              {description}
-            </p>
-          )}
-        </header>
+              {title}
+            </h2>
+            {description && (
+              <p
+                className={cn(
+                  "mt-4 max-w-160 text-base leading-snug tracking-tight text-pretty text-gray-70 md:text-xl md:leading-normal md:tracking-tighter",
+                  isCompact &&
+                    "max-w-151.5 tracking-tighter text-gray-80 md:text-base md:leading-snug"
+                )}
+              >
+                {description}
+              </p>
+            )}
+          </header>
+        </Reveal>
 
-        <div className="w-full overflow-hidden rounded-xl border border-gray-20">
+        <Reveal
+          delay={100}
+          className="w-full overflow-hidden rounded-xl border border-gray-20"
+        >
           <div className="border-b border-gray-20 p-5 md:p-8">
             <h3 className="text-xl leading-snug font-medium tracking-[-0.01em] text-foreground">
               1. Choose your setup
@@ -207,7 +213,7 @@ function ConnectStack({
               </TabsContent>
             </Tabs>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

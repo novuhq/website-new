@@ -45,9 +45,22 @@ const faqContentVariants = cva(
 
 type TFaqVariant = VariantProps<typeof faqContentVariants>["variant"]
 
+// "split" puts the heading in a sticky left column and the questions on the
+// right two thirds, on the same 3-column grid as the sections above it.
+const SPLIT_LAYOUT = {
+  container: "lg:grid lg:grid-cols-3 lg:items-start",
+  header: "flex flex-col gap-6 md:gap-8 lg:sticky lg:top-28 lg:pr-8",
+  list: "border-t border-gray-20 lg:col-span-2",
+}
+
+type TFaqLayout = "stacked" | "split"
+
 interface IFAQProps extends IFaqSection {
   id?: string
   variant?: TFaqVariant
+  layout?: TFaqLayout
+  /** Shown under the title, e.g. where to go when the answer isn't here. */
+  aside?: React.ReactNode
   className?: string
   titleClassName?: string
   containerClassName?: string
@@ -65,6 +78,8 @@ const FAQ = ({
   title,
   accordion,
   variant = "default",
+  layout = "stacked",
+  aside,
   className,
   titleClassName,
   containerClassName = "gap-y-6 max-w-208 md:gap-y-[22px] lg:max-w-224",
@@ -79,6 +94,18 @@ const FAQ = ({
     return null
   }
 
+  const isSplit = layout === "split"
+  const heading = (
+    <h2
+      className={cn(
+        "text-[32px] leading-dense font-medium tracking-tighter text-white md:text-[40px]",
+        titleClassName
+      )}
+    >
+      {title}
+    </h2>
+  )
+
   return (
     <section
       id={id}
@@ -90,18 +117,20 @@ const FAQ = ({
       <div
         className={cn(
           "container mx-auto flex w-full flex-col px-5 md:px-8",
-          containerClassName
+          containerClassName,
+          isSplit && SPLIT_LAYOUT.container
         )}
       >
-        <h2
-          className={cn(
-            "text-[32px] leading-dense font-medium tracking-tighter text-white md:text-[40px]",
-            titleClassName
-          )}
-        >
-          {title}
-        </h2>
+        {isSplit || aside ? (
+          <div className={isSplit ? SPLIT_LAYOUT.header : undefined}>
+            {heading}
+            {aside}
+          </div>
+        ) : (
+          heading
+        )}
         <Accordion
+          className={isSplit ? SPLIT_LAYOUT.list : undefined}
           type="single"
           collapsible
           defaultValue={

@@ -1,0 +1,249 @@
+/* Home compliance section ("Built for enterprise environments"):
+   - line glow on the panel border and dividers
+   - the trust core: orbit beam, certification chips, glyph swap
+   - hover links from the feature cells to the core
+   - the entrance on first view */
+
+.compliance {
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Line glow ----------------------------------------------------------------- */
+
+/* The panel border and every divider pick up a soft light near the cursor,
+   gentler than the shared bento cards and without their halo. */
+.compliance-panel.magic-bento-card,
+.compliance-panel .magic-bento-card {
+  --line-glow-strength: 0.35;
+
+  background:
+    linear-gradient(#0b0c0e, #0b0c0e) padding-box,
+    radial-gradient(
+        var(--glow-radius) circle at var(--glow-x) var(--glow-y),
+        rgb(
+            var(--mb-glow-rgb) /
+              calc(var(--glow-intensity) * var(--line-glow-strength))
+          )
+          0%,
+        transparent 50%
+      )
+      border-box,
+    linear-gradient(rgb(41 43 50), rgb(41 43 50)) border-box;
+}
+
+.compliance-panel.magic-bento-card.is-glowing,
+.compliance-panel .magic-bento-card.is-glowing {
+  box-shadow: none;
+}
+
+/* Only the hovered cell brightens its copy, not the whole panel. */
+.compliance-panel .magic-bento-card:not(:hover) :is(h3, p) {
+  color: revert-layer;
+}
+
+/* Trust core ---------------------------------------------------------------- */
+
+@property --trust-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* A short light that travels the orbit, masked down to the 1px ring. */
+.trust-beam {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  padding: 1px;
+  background: conic-gradient(
+    from calc(var(--trust-angle) - 80deg),
+    transparent 0deg,
+    color-mix(in srgb, var(--color-purple) 15%, transparent) 40deg,
+    var(--color-purple) 78deg,
+    #fff 80deg,
+    transparent 80.5deg
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: trust-orbit var(--trust-period, 8s) linear infinite;
+}
+
+@keyframes trust-orbit {
+  to {
+    --trust-angle: 360deg;
+  }
+}
+
+/* Core tile: a hairline edge that catches light from above. */
+.trust-core-tile {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#0b0c0e, #0b0c0e) padding-box,
+    linear-gradient(
+        180deg,
+        rgb(255 255 255 / 0.24),
+        rgb(255 255 255 / 0.04) 60%,
+        rgb(255 255 255 / 0.08)
+      )
+      border-box;
+}
+
+/* Each certification lights as the beam passes it. The negative delay lines
+   the keyframe start up with the beam reaching the chip's angle. */
+.trust-chip {
+  animation: trust-chip var(--trust-period, 8s) linear infinite;
+  animation-delay: calc((var(--chip-phase) - 1) * var(--trust-period, 8s));
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    opacity 0.5s var(--ease-out-quint) var(--enter-delay, 0s),
+    scale 0.5s var(--ease-out-quint) var(--enter-delay, 0s);
+}
+
+.trust-chip-dot {
+  animation: trust-chip-dot var(--trust-period, 8s) linear infinite;
+  animation-delay: inherit;
+  transition: background-color 0.3s ease;
+}
+
+@keyframes trust-chip {
+  0%,
+  14% {
+    color: hsl(var(--foreground));
+    border-color: hsl(var(--gray-30));
+  }
+  36%,
+  100% {
+    color: hsl(var(--gray-60));
+    border-color: hsl(var(--gray-20));
+  }
+}
+
+@keyframes trust-chip-dot {
+  0%,
+  14% {
+    background-color: var(--color-purple);
+  }
+  36%,
+  100% {
+    background-color: hsl(var(--gray-40));
+  }
+}
+
+.trust-core[data-live="false"] :is(.trust-beam, .trust-chip, .trust-chip-dot) {
+  animation-play-state: paused;
+}
+
+/* Feature hover links ------------------------------------------------------- */
+
+/* Hovering a feature swaps the core's glyph to that feature in place. */
+.trust-core-icon {
+  transition:
+    opacity 0.35s ease,
+    scale 0.35s var(--ease-out-quint);
+}
+
+.trust-core-icon:not([data-core-icon="default"]) {
+  opacity: 0;
+  scale: 0.85;
+}
+
+.compliance-panel:has([data-feature]:hover) [data-core-icon="default"] {
+  opacity: 0;
+  scale: 0.85;
+}
+
+.compliance-panel:has([data-feature="certified"]:hover)
+  [data-core-icon="certified"],
+.compliance-panel:has([data-feature="residency"]:hover)
+  [data-core-icon="residency"],
+.compliance-panel:has([data-feature="access"]:hover) [data-core-icon="access"],
+.compliance-panel:has([data-feature="audit"]:hover) [data-core-icon="audit"] {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Certified and audited holds every certification lit. */
+.compliance-panel:has([data-feature="certified"]:hover) .trust-chip {
+  animation: none;
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--gray-30));
+}
+
+.compliance-panel:has([data-feature="certified"]:hover) .trust-chip-dot {
+  animation: none;
+  background-color: var(--color-purple);
+}
+
+/* Entrance ------------------------------------------------------------------ */
+
+/* TrustCore sets data-reveal: "static" when it hydrated in view (nothing
+   hides), "hidden" while armed below the fold, "shown" once it enters.
+   The core switches on first: rings, tile, chips in orbit order, then the
+   beam. The cells' copy follows; the grid lines never move. */
+.trust-ring,
+.trust-core-tile {
+  transition:
+    opacity 0.6s var(--ease-out-quint) var(--enter-delay, 0s),
+    scale 0.6s var(--ease-out-quint) var(--enter-delay, 0s);
+}
+
+.trust-core-tile {
+  --enter-delay: 0.16s;
+}
+
+.trust-beam {
+  transition: opacity 0.8s ease 0.7s;
+}
+
+.trust-core[data-reveal="hidden"] :is(.trust-ring, .trust-core-tile) {
+  opacity: 0;
+  scale: 0.94;
+}
+
+.trust-core[data-reveal="hidden"] .trust-chip {
+  opacity: 0;
+  scale: 0.9;
+}
+
+.trust-core[data-reveal="hidden"] .trust-beam {
+  opacity: 0;
+}
+
+/* Keeps the icon box's hover colors, which this rule would otherwise reset. */
+[data-reveal-cell] > * {
+  --reveal-delay: calc(0.12s + var(--reveal-order, 0) * 0.07s);
+
+  transition-property: opacity, translate, color, border-color;
+  transition-duration: 0.6s, 0.6s, 0.3s, 0.3s;
+  transition-timing-function:
+    var(--ease-out-quint), var(--ease-out-quint), ease, ease;
+  transition-delay: var(--reveal-delay), var(--reveal-delay), 0s, 0s;
+}
+
+.compliance-panel:has(.trust-core[data-reveal="hidden"])
+  [data-reveal-cell]
+  > * {
+  opacity: 0;
+  translate: 0 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trust-beam {
+    display: none;
+  }
+
+  .trust-chip,
+  .trust-chip-dot {
+    animation: none;
+  }
+
+  .trust-ring,
+  .trust-core-tile,
+  .trust-chip,
+  [data-reveal-cell] > * {
+    transition-property: color, border-color;
+  }
+}

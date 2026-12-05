@@ -116,7 +116,7 @@ export const pricingPageData: IPricingPageData = {
           answer: (
             <p>
               No. Billing is per workflow run, not per user or message.
-              Subscribers are unlimited on paid plans.
+              Subscribers are unlimited on every plan.
             </p>
           ),
           question: "Do you charge per notification or per user?",

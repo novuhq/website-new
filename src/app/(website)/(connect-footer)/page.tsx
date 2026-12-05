@@ -41,15 +41,18 @@ import nextjsIcon from "@/svgs/pages/home/inbox/nextjs.svg"
 import reactIcon from "@/svgs/pages/home/inbox/react.svg"
 import remixIcon from "@/svgs/pages/home/inbox/remix.svg"
 
+import { getGithubInfo } from "@/lib/get-github-info"
 import { getMetadata } from "@/lib/get-metadata"
 import { safeJsonLdStringify } from "@/lib/json-ld"
 import { highlightEchoCode } from "@/lib/shiki"
 import { absoluteUrl } from "@/lib/site-url"
+import { Reveal } from "@/components/ui/reveal"
 import FAQ from "@/components/pages/faq"
 import CommunicationLifecycle from "@/components/pages/home/communication-lifecycle"
 import Compliance from "@/components/pages/home/compliance"
 import ConnectStack from "@/components/pages/home/connect-stack"
 import Cta from "@/components/pages/home/cta"
+import FaqAside from "@/components/pages/home/faq-aside"
 import FeaturedCustomers from "@/components/pages/home/featured-customers"
 import Features from "@/components/pages/home/features"
 import TimeOfDay from "@/components/pages/home/features/time-of-day"
@@ -290,16 +293,20 @@ const softwareApplicationJsonLd = {
 }
 
 export default async function HomePage() {
-  const [highlightedNotifyCodeTabs, featureImplementationHighlightedHtml] =
-    await Promise.all([
-      Promise.all(
-        notifyCodeTabs.map(async (tab) => ({
-          ...tab,
-          highlightedHtml: await highlightEchoCode(tab.code),
-        }))
-      ),
-      highlightEchoCode(featureImplementationCode),
-    ])
+  const [
+    highlightedNotifyCodeTabs,
+    featureImplementationHighlightedHtml,
+    githubInfo,
+  ] = await Promise.all([
+    Promise.all(
+      notifyCodeTabs.map(async (tab) => ({
+        ...tab,
+        highlightedHtml: await highlightEchoCode(tab.code),
+      }))
+    ),
+    highlightEchoCode(featureImplementationCode),
+    getGithubInfo(),
+  ])
 
   const featuredCustomersJsonLd = {
     "@type": "ItemList",
@@ -435,15 +442,25 @@ export default async function HomePage() {
       <NovuConnect {...contentData["novu-connect"]} />
       <ConnectStack {...contentData["connect-stack"]} />
       <FeaturedCustomers {...HOME_FEATURED_CUSTOMERS} />
-      <Compliance {...contentData["compliance"]} />
-      <FAQ
-        {...contentData["faq"]}
-        className="md py-20 font-inter md:py-28 lg:py-36 xl:pt-50 xl:pb-10"
-        titleClassName="tracking-plus-tight font-normal lg:text-[44px]"
-        containerClassName="max-w-3xl lg:max-w-288 gap-y-5"
-        variant="minimal"
-        defaultOpenFirst
+      <Compliance
+        {...contentData["compliance"]}
+        githubStars={githubInfo.stars}
       />
+      <Reveal>
+        <FAQ
+          {...contentData["faq"]}
+          className="py-20 font-inter md:py-28 lg:py-36 xl:pt-50 xl:pb-10"
+          titleClassName="text-[2rem] font-normal tracking-plus-tight text-balance md:text-5xl md:leading-dense"
+          containerClassName="max-w-3xl lg:max-w-336 gap-y-10"
+          itemClassName="border-gray-20 last:border-b"
+          triggerClassName="font-normal text-foreground hover:text-gray-80 md:text-lg md:leading-snug"
+          contentClassName="max-w-160 text-gray-60 md:pr-12"
+          variant="minimal"
+          layout="split"
+          aside={<FaqAside />}
+          defaultOpenFirst
+        />
+      </Reveal>
       <Cta {...contentData["cta"]} />
       <script
         type="application/ld+json"
