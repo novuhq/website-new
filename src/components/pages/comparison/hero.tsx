@@ -23,7 +23,7 @@ function Hero({ hero }: { hero: IComparisonHero }) {
             <Button
               size="lg"
               variant="default"
-              className="max-sm:h-10 max-sm:px-5 max-sm:text-xs max-2xs:w-full"
+              className="max-sm:h-10 max-sm:px-5 max-sm:text-sm max-2xs:w-full"
               asChild
             >
               <NextLink
@@ -37,7 +37,7 @@ function Hero({ hero }: { hero: IComparisonHero }) {
             <Button
               size="lg"
               variant="outline"
-              className="max-sm:h-10 max-sm:px-5 max-sm:text-xs max-2xs:w-full"
+              className="max-sm:h-10 max-sm:px-5 max-sm:text-sm max-2xs:w-full"
               asChild
             >
               <NextLink

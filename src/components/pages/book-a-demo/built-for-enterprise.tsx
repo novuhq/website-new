@@ -83,7 +83,6 @@ function BookADemoBuiltForEnterprise() {
           <BookADemoSchedulingButton
             variant="default"
             size="lg"
-            className="h-12 px-5 text-sm"
             clickLocation="book_a_demo_built_for_enterprise"
             clickText="book_a_demo"
             source="book_a_demo_built_for_enterprise"

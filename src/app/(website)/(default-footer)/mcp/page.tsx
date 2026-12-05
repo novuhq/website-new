@@ -131,7 +131,7 @@ export default function McpPage() {
         actions={[
           {
             kind: "primary-button",
-            label: "GET STARTED FREE",
+            label: "Get started free",
             href: ROUTE.dashboard,
             openInNewTab: true,
             clickLocation: "mcp_cta",
@@ -139,7 +139,7 @@ export default function McpPage() {
           },
           {
             kind: "secondary-button",
-            label: "READ THE DOCS",
+            label: "Read the docs",
             href: ROUTE.docsMcp,
             openInNewTab: true,
             clickLocation: "mcp_cta",

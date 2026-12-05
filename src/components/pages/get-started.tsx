@@ -87,12 +87,7 @@ function GetStarted({
             <p className="mt-3 mb-5 text-center text-base leading-snug font-book text-gray-9 md:mb-7">
               {leftCard.description}
             </p>
-            <Button
-              className="mt-auto !h-10 !px-6 !text-xs uppercase md:!h-12 md:!text-sm"
-              variant="outline"
-              size="none"
-              asChild
-            >
+            <Button className="mt-auto" variant="outline" size="lg" asChild>
               <Link
                 href={leftCard.buttonHref}
                 variant="clean"
@@ -119,9 +114,9 @@ function GetStarted({
               {rightCard.description}
             </p>
             <Button
-              className="mt-auto !h-10 rounded-md bg-black !px-6 !text-xs text-white uppercase transition-colors duration-200 hover:bg-black/80 md:!h-12 md:!text-sm"
+              className="mt-auto bg-black text-white transition-colors duration-200 hover:bg-black/80"
               variant="none"
-              size="none"
+              size="lg"
               asChild
             >
               <Link

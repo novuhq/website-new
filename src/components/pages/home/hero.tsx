@@ -204,7 +204,7 @@ function Hero({ title, description, actions, className }: IHeroProps) {
               {description}
             </p>
             <ActionGroup
-              className="mt-6 gap-x-5 max-sm:w-full max-sm:flex-col md:gap-x-5 lg:mt-7 [&_[data-slot=button]]:h-11 [&_[data-slot=button]]:min-w-0 [&_[data-slot=button]]:rounded-md [&_[data-slot=button]]:px-5 [&_[data-slot=button]]:text-base [&_[data-slot=button]]:tracking-[-0.025em] [&_[data-slot=button]]:normal-case max-sm:[&_[data-slot=button]]:w-full"
+              className="mt-6 gap-x-5 max-sm:w-full max-sm:flex-col md:gap-x-5 lg:mt-7 [&_[data-slot=button]]:min-w-0 max-sm:[&_[data-slot=button]]:w-full"
               actions={actions}
             />
           </div>

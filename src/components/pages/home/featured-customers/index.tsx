@@ -249,7 +249,7 @@ function FeaturedCustomers({
       )}
       aria-labelledby="featured-customers-heading"
     >
-      <div className="mx-auto w-full max-w-3xl px-5 md:px-8 lg:max-w-336">
+      <div className="mx-auto w-full max-w-3xl px-5 md:px-8 lg:max-w-[var(--section-max-width,84rem)]">
         <header className="flex flex-col items-start justify-between gap-6 md:flex-row md:gap-12">
           <h2
             id="featured-customers-heading"
@@ -272,11 +272,7 @@ function FeaturedCustomers({
                 onClick={() => scrollByCard(1)}
               />
             </div>
-            <Button
-              asChild
-              className="h-10.5 shrink-0 px-5 text-base leading-none tracking-tight normal-case"
-              size="none"
-            >
+            <Button asChild className="shrink-0" size="lg">
               <Link href={ROUTE.customers} size="none" variant="clean">
                 {linkText}
               </Link>
@@ -288,7 +284,7 @@ function FeaturedCustomers({
       {/* Full-bleed row: cards align to the header's content column (same
           widths as above) and fade out in the gutters */}
       <MagicBento
-        className="relative mt-10 border-y border-gray-12 py-6 [--gutter:max(1.25rem,calc((100%-48rem)/2+1.25rem))] md:mt-12 md:py-8 md:[--gutter:max(2rem,calc((100%-48rem)/2+2rem))] lg:[--gutter:max(2rem,calc((100%-84rem)/2+2rem))]"
+        className="relative mt-10 border-y border-gray-12 py-6 [--gutter:max(1.25rem,calc((100%-48rem)/2+1.25rem))] md:mt-12 md:py-8 md:[--gutter:max(2rem,calc((100%-48rem)/2+2rem))] lg:[--gutter:max(2rem,calc((100%-var(--section-max-width,84rem))/2+2rem))]"
         particles={false}
         spotlight={false}
       >

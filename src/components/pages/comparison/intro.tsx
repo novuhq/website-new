@@ -27,7 +27,7 @@ function Intro({ intro }: { intro: IComparisonIntro }) {
             <Button
               size="lg"
               variant="outline"
-              className="order-last w-full max-sm:h-10 max-sm:px-5 max-sm:text-xs sm:order-none sm:h-11 sm:w-fit"
+              className="order-last w-full max-sm:h-10 max-sm:px-5 max-sm:text-sm sm:order-none sm:w-fit"
               asChild
             >
               <NextLink

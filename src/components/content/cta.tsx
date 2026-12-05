@@ -110,11 +110,7 @@ function Cta({
               </p>
             )}
           </div>
-          <Button
-            className="h-11 px-5 text-base tracking-tight"
-            size="none"
-            asChild
-          >
+          <Button size="lg" asChild>
             <NextLink
               href={normalizedButtonUrl}
               data-click-location={clickLocation}

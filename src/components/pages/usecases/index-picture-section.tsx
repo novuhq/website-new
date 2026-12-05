@@ -51,9 +51,9 @@ function IndexPictureSection({ data }: IndexPictureSectionProps) {
               {data.description}
             </p>
             <Button
-              className="mt-5 !h-12 !px-6 !text-sm uppercase md:mt-6 lg:mt-8"
+              className="mt-5 md:mt-6 lg:mt-8"
               variant="outline"
-              size="none"
+              size="lg"
               asChild
             >
               <Link

@@ -21,9 +21,9 @@ function UseCaseHero({ data }: UseCaseHeroProps) {
           {data.links.map((link, index) => (
             <Button
               key={link.text}
-              className="-mt-px !h-12 min-w-54 !px-6 !text-sm uppercase xl:!h-14"
+              className="-mt-px min-w-54"
               variant={index === 0 ? "default" : "outline"}
-              size="none"
+              size="lg"
               asChild
             >
               <Link

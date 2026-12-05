@@ -96,8 +96,7 @@ function Compliance({
             <div className="flex items-center gap-6">
               <BookADemoSchedulingProvider utmCampaign="book_a_demo_connect">
                 <BookADemoSchedulingButton
-                  className="h-10.5 rounded-md px-5 text-base leading-none tracking-tight normal-case"
-                  size="none"
+                  size="lg"
                   clickLocation="homepage_compliance"
                   clickText="book_a_call"
                   source="book_a_demo_connect"

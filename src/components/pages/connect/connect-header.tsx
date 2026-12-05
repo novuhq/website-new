@@ -69,7 +69,7 @@ function ConnectHeader() {
         </NextLink>
         <Nav className="hidden grow lg:flex" items={CONNECT_HEADER_ITEMS} />
         <div className="ml-auto hidden items-center justify-end gap-x-5 lg:flex">
-          <Button variant="outline" className="border-gray-5" asChild>
+          <Button variant="outline" asChild>
             <NextLink href={CONNECT_HEADER_ACTIONS.secondary.href}>
               {CONNECT_HEADER_ACTIONS.secondary.label}
             </NextLink>

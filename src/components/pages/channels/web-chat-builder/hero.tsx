@@ -36,13 +36,13 @@ function WebChatBuilderHero({ hero }: { hero: IWebChatBuilderHero }) {
               value={hero.prompt}
               label={hero.promptLabel}
               showCopyIcon={false}
-              size="none"
-              className="h-11 w-full shrink-0 px-5 text-base leading-none font-medium tracking-tight sm:w-34"
+              size="lg"
+              className="w-full shrink-0 sm:w-34"
             />
             <CopyCommand
               command={hero.command}
               className="min-w-0 sm:max-w-97"
-              controlClassName="h-11 gap-0 border-gray-30 bg-black pl-3.5"
+              controlClassName="h-11.5 gap-0 border-gray-30 bg-black pl-3.5"
               commandClassName="font-geist-mono text-sm leading-none tracking-tighter text-white sm:text-base"
               copyButtonClassName="size-11 rounded-sm text-gray-70 [&_svg]:size-4"
             />

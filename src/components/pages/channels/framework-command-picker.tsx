@@ -55,7 +55,7 @@ function FrameworkCommandPicker({
 
   return (
     <div
-      className="flex h-11 w-full min-w-0 items-stretch rounded-[0.25rem] border border-gray-30 bg-transparent focus-within:ring-2 focus-within:ring-foreground/30"
+      className="flex h-11.5 w-full min-w-0 items-stretch rounded-[0.25rem] border border-gray-30 bg-transparent focus-within:ring-2 focus-within:ring-foreground/30"
       data-slot="framework-command-picker"
     >
       <SelectPrimitive.Root
