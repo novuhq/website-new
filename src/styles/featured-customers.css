@@ -1,0 +1,73 @@
+/* Home featured customers ("Teams that stopped building it in-house"):
+   neutral card fills without the page's blue tint, and the enterprise
+   panel's cursor line glow, dialled down further (see MagicBento). */
+
+.featured-customer-card.magic-bento-card,
+.featured-customer-panel.magic-bento-card {
+  --line-glow-strength: 0.22;
+  --card-fill: #0b0c0e;
+  /* The outer frame sits a step quieter than the panel inside it. */
+  --card-line: hsl(var(--gray-12));
+
+  background:
+    linear-gradient(var(--card-fill), var(--card-fill)) padding-box,
+    radial-gradient(
+        var(--glow-radius) circle at var(--glow-x) var(--glow-y),
+        rgb(
+            var(--mb-glow-rgb) /
+              calc(var(--glow-intensity) * var(--line-glow-strength))
+          )
+          0%,
+        transparent 50%
+      )
+      border-box,
+    linear-gradient(var(--card-line), var(--card-line)) border-box;
+}
+
+.featured-customer-panel.magic-bento-card {
+  --card-fill: #121316;
+  --card-line: rgb(41 43 50);
+}
+
+.featured-customer-card.magic-bento-card.is-glowing,
+.featured-customer-panel.magic-bento-card.is-glowing {
+  box-shadow: none;
+}
+
+/* Keep the copy at its own colours on hover; only the lines react. */
+.featured-customer-card.magic-bento-card p,
+.featured-customer-card.magic-bento-card:hover p {
+  color: revert-layer;
+}
+
+/* Entrance ------------------------------------------------------------------ */
+
+/* A soft blur-up as the row scrolls in, card by card, using the Connect
+   hero's text easing at a fraction of its travel and blur. */
+[data-reveal] .featured-customer-reveal {
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(
+    var(--card-index, 0) * 90ms + var(--reveal-step, 0) * 70ms
+  );
+}
+
+[data-reveal="hidden"] .featured-customer-reveal {
+  opacity: 0;
+  filter: blur(6px);
+  translate: 0 0.375rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] .featured-customer-reveal {
+    transition: none;
+  }
+
+  [data-reveal="hidden"] .featured-customer-reveal {
+    opacity: 1;
+    filter: none;
+    translate: none;
+  }
+}

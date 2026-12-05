@@ -17,6 +17,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Reveal } from "@/components/ui/reveal"
 
 import {
   HOME_CHANNEL_SELECT_EVENT,
@@ -155,18 +156,20 @@ function Features({
       )}
     >
       <div className="mx-auto w-full max-w-3xl px-5 md:px-8 lg:max-w-336">
-        <header className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
-          <h2 className="max-w-3xl grow text-[2rem] leading-[1.125] font-normal tracking-plus-tight text-pretty text-foreground md:text-5xl">
-            {title}
-          </h2>
-          {description && (
-            <p className="w-full max-w-xl shrink-0 text-base leading-normal tracking-tight text-pretty text-[#a3a6b2] md:text-xl md:leading-normal md:tracking-tight lg:max-w-88 lg:pt-5.75">
-              {description}
-            </p>
-          )}
-        </header>
+        <Reveal asChild>
+          <header className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
+            <h2 className="max-w-3xl grow text-[2rem] leading-[1.125] font-normal tracking-plus-tight text-pretty text-foreground md:text-5xl">
+              {title}
+            </h2>
+            {description && (
+              <p className="w-full max-w-xl shrink-0 text-base leading-normal tracking-tight text-pretty text-[#a3a6b2] md:text-xl md:leading-normal md:tracking-tight lg:max-w-88 lg:pt-5.75">
+                {description}
+              </p>
+            )}
+          </header>
+        </Reveal>
 
-        <div className="relative mt-10 md:mt-18">
+        <Reveal className="relative mt-10 md:mt-18" delay={80}>
           <Button
             className="absolute top-2.5 left-0 z-10 hidden size-8 rounded-[0.5rem] border-gray-20 p-0 before:-inset-1.5 sm:flex md:top-4 [&_svg]:size-3.5"
             variant="outline-transparent"
@@ -253,9 +256,9 @@ function Features({
           >
             <ChevronRight aria-hidden />
           </Button>
-        </div>
+        </Reveal>
 
-        <div
+        <Reveal
           className="mt-10 grid overflow-hidden rounded-[10px] border border-gray-20 lg:h-134 lg:grid-cols-2"
           id={`${tabsId}-panel`}
           role="tabpanel"
@@ -368,7 +371,7 @@ function Features({
               )
             })}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )
