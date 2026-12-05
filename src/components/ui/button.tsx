@@ -3,6 +3,11 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
+// Raised surfaces (see `button-surface` in globals.css): one primary action
+// per group, secondary for the rest.
+const PRIMARY_SURFACE = "button-surface button-primary"
+const SECONDARY_SURFACE = "button-surface button-secondary"
+
 const buttonVariants = cva(
   cn(
     "relative inline-flex w-fit items-center justify-center gap-1 whitespace-nowrap rounded-md text-sm font-medium transition-colors duration-300  disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_a]:relative [&_a]:z-10",
@@ -11,22 +16,24 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-white text-black hover:bg-secondary-foreground",
-        outline:
-          "border border-[#534B5D] button-gradient bg-opacity-50 hover:text-accent-foreground",
-        "outline-transparent":
-          "border border-[#534B5D] bg-transparent text-white before:hidden hover:bg-transparent hover:text-white",
+        primary: PRIMARY_SURFACE,
+        secondary: SECONDARY_SURFACE,
+        // Earlier names for the same two surfaces, still used across the site.
+        default: PRIMARY_SURFACE,
+        outline: SECONDARY_SURFACE,
+        "outline-transparent": SECONDARY_SURFACE,
         "outline-faded":
           "border border-accent bg-[#15151b] text-gray-9 hover:bg-accent hover:text-foreground",
         link: "text-gray-9 hover:text-foreground",
         none: "",
       },
       size: {
-        default: "h-10 rounded-md px-5 text-xs leading-none uppercase",
+        default:
+          "h-10 rounded-md px-5 text-sm leading-none tracking-[-0.005em]",
         xs: "h-[22px] rounded-full px-2.25 text-xs leading-none tracking-tighter",
         sm: "h-8 rounded-md px-4 text-[0.8125rem]",
         md: "h-7 rounded-full px-3 text-sm xl:text-[15px]",
-        lg: "h-12 rounded-md text-sm leading-none px-6 uppercase",
+        lg: "h-11.5 rounded-md px-5 text-base leading-none tracking-[-0.005em]",
         icon: "size-9",
         "icon-sm": "size-8 rounded-md",
         none: "",

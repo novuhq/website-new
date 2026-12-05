@@ -30,9 +30,9 @@ function IndexCta({ data, variant }: IndexCtaProps) {
           </p>
           <div className="mt-7 flex justify-center gap-x-5 min-[360px]:gap-x-7 lg:mt-8">
             <Button
-              className="!h-10 !px-4 !text-xs uppercase min-[360px]:!h-12 min-[360px]:!px-5 min-[360px]:!text-sm"
+              className="max-[359px]:h-10 max-[359px]:px-4 max-[359px]:text-sm"
               variant="default"
-              size="none"
+              size="lg"
               asChild
             >
               <a
@@ -44,9 +44,9 @@ function IndexCta({ data, variant }: IndexCtaProps) {
               </a>
             </Button>
             <Button
-              className="!h-10 !px-4 !text-xs uppercase min-[360px]:!h-12 min-[360px]:!px-5 min-[360px]:!text-sm"
+              className="max-[359px]:h-10 max-[359px]:px-4 max-[359px]:text-sm"
               variant="outline"
-              size="none"
+              size="lg"
               asChild
             >
               <a

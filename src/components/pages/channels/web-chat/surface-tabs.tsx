@@ -19,6 +19,7 @@ import sidePanelTablet from "@/images/pages/channels/web-chat/surface-side-panel
 import sidePanel from "@/images/pages/channels/web-chat/surface-side-panel.jpg"
 
 import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 import { SurfaceTabsIllustration } from "./surface-tabs-illustration"
@@ -52,14 +53,20 @@ export function SurfaceTabs() {
               <br className="hidden md:block xl:hidden" />
               {` ${headingEnd}`}
             </h2>
-            <a
-              href={SURFACE_TABS_BUTTON_HREF}
-              target="_blank"
-              rel="noreferrer"
-              className="flex h-11 items-center justify-center gap-1.5 rounded-md border border-white px-5 text-base leading-none font-medium tracking-[-0.025em] text-white transition-colors hover:bg-white hover:text-black md:mb-1.25 md:shrink-0 md:self-end lg:mb-0 lg:self-start"
+            <Button
+              className="md:mb-1.25 md:shrink-0 md:self-end lg:mb-0 lg:self-start"
+              variant="secondary"
+              size="lg"
+              asChild
             >
-              {SURFACE_TABS_BUTTON_LABEL}
-            </a>
+              <a
+                href={SURFACE_TABS_BUTTON_HREF}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {SURFACE_TABS_BUTTON_LABEL}
+              </a>
+            </Button>
           </div>
 
           <div className="flex flex-col gap-5 md:gap-6 lg:w-104 lg:shrink-0">

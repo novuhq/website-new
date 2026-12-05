@@ -55,8 +55,7 @@ import { UrlPersonalizer } from "@/components/pages/channels/web-chat/url-person
 import { useStoryboard } from "@/components/pages/channels/web-chat/use-storyboard"
 import CopyPromptButton from "@/components/pages/home/copy-prompt-button"
 
-const COPY_PROMPT_BUTTON_CLASSES =
-  "h-11 w-full shrink-0 rounded-md px-5 text-base leading-none font-medium tracking-[-0.025em] normal-case xl:w-34"
+const COPY_PROMPT_BUTTON_CLASSES = "w-full shrink-0 xl:w-34"
 
 /**
  * "Copy Prompt" plus its hover tooltip. Figma (`45487-111197`) styles
@@ -81,7 +80,7 @@ function CopyPromptWithTooltip({ className }: { className?: string }) {
             aria-describedby={descriptionId}
             className={COPY_PROMPT_BUTTON_CLASSES}
             label={HERO_COPY_PROMPT_LABEL}
-            size="none"
+            size="lg"
             showCopyIcon={false}
             value={HERO_IMPLEMENT_PROMPT}
             variant="default"
@@ -141,7 +140,7 @@ function CliPill({ className }: { className?: string }) {
       commandClassName="pointer-events-auto min-w-0 flex-1 text-base leading-none tracking-[-0.02em] text-white select-text"
       copyButtonClassName="size-4 lg:size-4 [&_svg]:size-4"
       controlClassName={cn(
-        "h-11 gap-0 border-0 bg-black px-3.5 text-white ring-1 ring-gray-30 ring-inset",
+        "h-11.5 gap-0 border-0 bg-black px-3.5 text-white ring-1 ring-gray-30 ring-inset",
         webChatMono.className
       )}
     />

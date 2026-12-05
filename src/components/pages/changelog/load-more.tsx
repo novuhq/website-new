@@ -22,9 +22,9 @@ function LoadMore({ className }: ILoadMoreProps) {
 
   return (
     <Button
-      className={cn("!h-10 !px-8 !text-xs", className)}
+      className={cn("px-8", className)}
       variant="outline"
-      size="lg"
+      size="default"
       onClick={handleClick}
     >
       Show more

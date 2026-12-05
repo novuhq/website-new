@@ -80,14 +80,14 @@ function NovuConnect({
             className="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4 lg:mt-0 lg:items-end lg:justify-end lg:self-end lg:pb-2"
           >
             <CopyPromptButton
-              className="h-11 w-full rounded-md px-5 text-base leading-none font-medium tracking-tight normal-case sm:w-39 [&_svg]:size-3.5"
-              size="sm"
+              className="w-full sm:w-39 [&_svg]:size-3.5"
+              size="lg"
               value={prompt}
             />
             <Button
-              className="h-11 w-full rounded-md px-5 text-base leading-none font-medium tracking-tight normal-case sm:w-[7.8125rem]"
+              className="w-full sm:w-[7.8125rem]"
               variant="outline-transparent"
-              size="sm"
+              size="lg"
               asChild
             >
               <NextLink href={ROUTE.aci}>What is ACI</NextLink>

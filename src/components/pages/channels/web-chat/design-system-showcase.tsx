@@ -31,23 +31,13 @@ function DesignSystemHeading() {
 function DesignSystemActions() {
   return (
     <div className="flex shrink-0 flex-col gap-4 sm:flex-row sm:items-center xl:pb-1.5">
-      <Button
-        asChild
-        className="w-full px-5 py-3.5 text-base leading-none font-medium tracking-[-0.025em] normal-case sm:w-fit"
-        size="none"
-        variant="default"
-      >
+      <Button asChild className="w-full sm:w-fit" size="lg" variant="default">
         <NextLink href={ROUTE.connect}>
           {DESIGN_SYSTEM_PRIMARY_CTA_LABEL}
         </NextLink>
       </Button>
 
-      <Button
-        asChild
-        className="w-full px-5 py-3.5 text-base leading-none font-medium tracking-[-0.025em] text-white normal-case sm:w-fit"
-        size="none"
-        variant="outline"
-      >
+      <Button asChild className="w-full sm:w-fit" size="lg" variant="outline">
         <a
           href={DESIGN_SYSTEM_SECONDARY_CTA_HREF}
           rel="noreferrer"

@@ -88,7 +88,7 @@ function Frustrations({
             <Button
               size="lg"
               variant="outline"
-              className="w-full max-sm:h-10 max-sm:px-5 max-sm:text-xs sm:w-fit"
+              className="w-full max-sm:h-10 max-sm:px-5 max-sm:text-sm sm:w-fit"
               asChild
             >
               <NextLink

@@ -130,12 +130,7 @@ function ChannelsGridHeading() {
 function ChannelsGridActions() {
   return (
     <div className="flex flex-col-reverse gap-4 sm:flex-row sm:flex-wrap sm:gap-3">
-      <Button
-        asChild
-        className="w-full px-5 py-3.5 text-base leading-none font-medium tracking-[-0.025em] normal-case sm:w-fit"
-        size="none"
-        variant="default"
-      >
+      <Button asChild className="w-full sm:w-fit" size="lg" variant="default">
         <NextLink href={ROUTE.bookADemoConnect}>
           {CHANNELS_GRID_BOOK_A_DEMO_LABEL}
         </NextLink>
@@ -145,7 +140,7 @@ function ChannelsGridActions() {
         className="w-full sm:w-58"
         command={CHANNELS_GRID_CLI_COMMAND}
         commandClassName="pointer-events-auto select-text text-base tracking-[-0.02em] text-white"
-        controlClassName="h-11 border-gray-30 bg-black text-white"
+        controlClassName="h-11.5 border-gray-30 bg-black text-white"
       />
     </div>
   )
