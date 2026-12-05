@@ -8,8 +8,13 @@ const LINKS = [
   { label: "Talk to our team", href: ROUTE.contactUs, clickText: "talk_to_us" },
 ] as const
 
-/** Sits under the home FAQ heading: where to go when the answer isn't here. */
-function FaqAside() {
+interface IFaqAsideProps {
+  /** Analytics location of the page's FAQ, e.g. `pricing_faq`. */
+  clickLocation?: string
+}
+
+/** Sits under a split FAQ's heading: where to go when the answer isn't here. */
+function FaqAside({ clickLocation = "home_faq" }: IFaqAsideProps) {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-base tracking-tighter text-gray-60">
@@ -22,7 +27,7 @@ function FaqAside() {
               className="group leading-none font-medium tracking-tight"
               href={link.href}
               variant="white"
-              data-click-location="home_faq"
+              data-click-location={clickLocation}
               data-click-text={link.clickText}
             >
               {link.label}
