@@ -74,7 +74,7 @@ function Compliance({
       )}
       aria-labelledby="enterprise-heading"
     >
-      <div className="mx-auto w-full max-w-3xl px-5 md:px-8 lg:max-w-288">
+      <div className="mx-auto w-full max-w-3xl px-5 md:px-8 lg:max-w-336">
         {/* On the panel's 3-column grid, so the copy lines up with the right
             column's text below. */}
         <header className="grid gap-6 lg:grid-cols-3 lg:items-end lg:gap-0">

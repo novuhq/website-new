@@ -451,7 +451,7 @@ export default async function HomePage() {
           {...contentData["faq"]}
           className="py-20 font-inter md:py-28 lg:py-36 xl:pt-50 xl:pb-10"
           titleClassName="text-[2rem] font-normal tracking-plus-tight text-balance md:text-5xl md:leading-dense"
-          containerClassName="max-w-3xl lg:max-w-288 gap-y-10"
+          containerClassName="max-w-3xl lg:max-w-336 gap-y-10"
           itemClassName="border-gray-20 last:border-b"
           triggerClassName="font-normal text-foreground hover:text-gray-80 md:text-lg md:leading-snug"
           contentClassName="max-w-160 text-gray-60 md:pr-12"

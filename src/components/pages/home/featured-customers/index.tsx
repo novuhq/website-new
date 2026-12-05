@@ -249,7 +249,7 @@ function FeaturedCustomers({
       )}
       aria-labelledby="featured-customers-heading"
     >
-      <div className="section-container">
+      <div className="mx-auto w-full max-w-3xl px-5 md:px-8 lg:max-w-336">
         <header className="flex flex-col items-start justify-between gap-6 md:flex-row md:gap-12">
           <h2
             id="featured-customers-heading"
@@ -285,9 +285,10 @@ function FeaturedCustomers({
         </header>
       </div>
 
-      {/* Full-bleed row: cards align to the content column and fade out in the gutters */}
+      {/* Full-bleed row: cards align to the header's content column (same
+          widths as above) and fade out in the gutters */}
       <MagicBento
-        className="relative mt-10 border-y border-gray-12 py-6 [--gutter:max(1.25rem,calc((100%-68rem)/2+1.25rem))] md:mt-12 md:py-8 md:[--gutter:max(2rem,calc((100%-68rem)/2+2rem))] 2xl:[--gutter:calc((100%-68rem)/2)]"
+        className="relative mt-10 border-y border-gray-12 py-6 [--gutter:max(1.25rem,calc((100%-48rem)/2+1.25rem))] md:mt-12 md:py-8 md:[--gutter:max(2rem,calc((100%-48rem)/2+2rem))] lg:[--gutter:max(2rem,calc((100%-84rem)/2+2rem))]"
         particles={false}
         spotlight={false}
       >
