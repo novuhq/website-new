@@ -1,0 +1,87 @@
+import type { IWorkflowRunProps } from "@/components/pages/pricing/workflow-run/types"
+
+export const PRICING_WORKFLOW_RUN: IWorkflowRunProps = {
+  eyebrow: "Workflow runs",
+  title: "Pay per workflow run.",
+  subtitle: "Not per message.",
+  description: [
+    "Add sequences, channels and fallbacks to a workflow.",
+    "It’s still one run, so richer notifications don’t cost more.",
+  ],
+  stepsLabel: "Steps in one workflow run",
+  // Five of these deliver a message; the trigger, delay and digest don't.
+  steps: [
+    {
+      key: "order-shipped",
+      channel: "trigger",
+      name: "Order shipped",
+      detail: "order.shipped",
+      status: "Received",
+      tab: "Trigger",
+      countsAsMessage: false,
+    },
+    {
+      key: "in-app",
+      channel: "in-app",
+      name: "In-app",
+      detail: "Your order is on its way",
+      status: "Sent",
+      countsAsMessage: true,
+    },
+    {
+      key: "email",
+      channel: "email",
+      name: "Email",
+      detail: "Tracking details",
+      status: "Sent",
+      countsAsMessage: true,
+    },
+    {
+      key: "delay",
+      channel: "delay",
+      name: "Delay",
+      detail: "Wait 1 day",
+      status: "Waited 1d",
+      countsAsMessage: false,
+    },
+    {
+      key: "push",
+      channel: "push",
+      name: "Push",
+      detail: "Out for delivery today",
+      status: "Sent",
+      countsAsMessage: true,
+    },
+    {
+      key: "sms-fallback",
+      channel: "sms",
+      name: "SMS fallback",
+      detail: "If push isn’t opened",
+      status: "Sent",
+      countsAsMessage: true,
+    },
+    {
+      key: "digest",
+      channel: "digest",
+      name: "Digest",
+      detail: "Batch delivery updates",
+      status: "Batched",
+      countsAsMessage: false,
+    },
+    {
+      key: "chat",
+      channel: "chat",
+      name: "Chat",
+      detail: "Rate your delivery",
+      status: "Sent",
+      countsAsMessage: true,
+    },
+  ],
+  counter: {
+    run: "1 workflow run",
+    replay: "Replay workflow run",
+    message: "message",
+    messages: "messages",
+    stillOneRun: "Still 1 run",
+  },
+}
