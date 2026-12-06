@@ -24,7 +24,7 @@ const faqItems = [
   {
     question: "Do you charge per notification or per user?",
     answer:
-      "No. Billing is per workflow run, not per user or message. Subscribers are unlimited on paid plans.",
+      "No. Billing is per workflow run, not per user or message. Subscribers are unlimited on every plan.",
   },
   {
     question: "Can I use Novu free of charge?",

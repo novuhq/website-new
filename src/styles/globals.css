@@ -366,6 +366,23 @@
   }
 }
 
+/* Scroll reveal: <Reveal> sets data-scroll-reveal to "hidden" only when it
+   hydrates below the fold, then "shown" once it enters the viewport. The
+   doubled attribute outranks a component's own `transition` shorthand (e.g.
+   .magic-bento-card) while the entrance plays. */
+[data-scroll-reveal][data-scroll-reveal="hidden"],
+[data-scroll-reveal][data-scroll-reveal="shown"] {
+  transition-property: opacity, translate;
+  transition-duration: 700ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-scroll-reveal="hidden"] {
+  opacity: 0;
+  translate: 0 0.75rem;
+}
+
 @utility section-container {
   @apply mx-auto max-w-272 px-5 md:px-8 2xl:px-0;
 }

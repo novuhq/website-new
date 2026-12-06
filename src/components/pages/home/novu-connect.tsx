@@ -6,6 +6,7 @@ import { DEFAULT_CONNECT_PROMPT } from "@/lib/connect-prompt"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Reveal } from "@/components/ui/reveal"
 
 import ConnectChannelArc from "./connect-channel-arc"
 import ConnectMascotEyes from "./connect-mascot-eyes"
@@ -55,7 +56,7 @@ function NovuConnect({
     >
       <div className="mx-auto w-full max-w-3xl px-5 md:px-8 lg:max-w-7xl">
         <header className="grid grid-cols-1 lg:grid-cols-[48rem_minmax(0,1fr)] lg:items-start lg:gap-0">
-          <div>
+          <Reveal>
             {label && (
               <Badge
                 className="mb-5 flex h-6 w-28 justify-center border-purple-3/40 bg-purple-3/30 px-2.5 py-1 text-sm leading-none tracking-tighter whitespace-nowrap text-purple-1"
@@ -72,9 +73,12 @@ function NovuConnect({
             <p className="mt-4 text-base leading-normal font-normal tracking-tighter text-pretty text-gray-60 md:text-lg lg:max-w-md xl:text-xl xl:leading-[1.875rem]">
               {description}
             </p>
-          </div>
+          </Reveal>
 
-          <div className="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4 lg:mt-0 lg:items-end lg:justify-end lg:self-end lg:pb-2">
+          <Reveal
+            delay={100}
+            className="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4 lg:mt-0 lg:items-end lg:justify-end lg:self-end lg:pb-2"
+          >
             <CopyPromptButton
               className="h-11 w-full rounded-md px-5 text-base leading-none font-medium tracking-tight normal-case sm:w-39 [&_svg]:size-3.5"
               size="sm"
@@ -88,7 +92,7 @@ function NovuConnect({
             >
               <NextLink href={ROUTE.aci}>What is ACI</NextLink>
             </Button>
-          </div>
+          </Reveal>
         </header>
 
         <MagicBento>
@@ -97,54 +101,63 @@ function NovuConnect({
               const isWide = index % 3 === 0
 
               return (
-                <li
-                  className={cn(
-                    "magic-bento-card relative flex h-96 w-full min-w-0 grow flex-col overflow-hidden rounded-xl border border-gray-20 bg-[#0B0C0E] p-5 md:p-7 lg:h-auto lg:w-auto lg:min-w-0 lg:grow-0",
-                    isWide
-                      ? "lg:aspect-[744/472] lg:basis-[calc(62.2074%_-_13px)]"
-                      : "lg:aspect-[452/472] lg:basis-[calc(37.7926%_-_8px)]"
-                  )}
+                <Reveal
+                  asChild
+                  delay={(index % 2) * 90}
                   key={`${item.title}-${index}`}
                 >
-                  <div className={cn("relative z-10", isWide && "max-w-152")}>
-                    {item.label && (
-                      <Badge className="mb-4" size="sm" variant="outline-muted">
-                        {item.label}
-                      </Badge>
+                  <li
+                    className={cn(
+                      "magic-bento-card relative flex h-96 w-full min-w-0 grow flex-col overflow-hidden rounded-xl border border-gray-20 bg-[#0B0C0E] p-5 md:p-7 lg:h-auto lg:w-auto lg:min-w-0 lg:grow-0",
+                      isWide
+                        ? "lg:aspect-[744/472] lg:basis-[calc(62.2074%_-_13px)]"
+                        : "lg:aspect-[452/472] lg:basis-[calc(37.7926%_-_8px)]"
                     )}
-                    <h3 className="w-fit text-base leading-tight font-medium tracking-tighter text-foreground md:text-lg/tight xl:text-xl/tight">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-normal font-normal tracking-tighter text-gray-50 md:text-base">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  {item.channelRing ? (
-                    <ConnectChannelArc
-                      className={item.imageClassName}
-                      backgroundImage={item.image}
-                      backgroundSizes={item.imageSizes}
-                    />
-                  ) : item.image ? (
-                    <>
-                      <Image
-                        className={cn(
-                          "pointer-events-none absolute h-auto",
-                          item.imageClassName
-                        )}
-                        src={item.image}
-                        alt=""
-                        sizes={item.imageSizes}
-                        quality={100}
-                        aria-hidden="true"
-                      />
-                      {item.mascotEyes && (
-                        <ConnectMascotEyes className={item.imageClassName} />
+                  >
+                    <div className={cn("relative z-10", isWide && "max-w-152")}>
+                      {item.label && (
+                        <Badge
+                          className="mb-4"
+                          size="sm"
+                          variant="outline-muted"
+                        >
+                          {item.label}
+                        </Badge>
                       )}
-                    </>
-                  ) : null}
-                </li>
+                      <h3 className="w-fit text-base leading-tight font-medium tracking-tighter text-foreground md:text-lg/tight xl:text-xl/tight">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-normal font-normal tracking-tighter text-gray-50 md:text-base">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    {item.channelRing ? (
+                      <ConnectChannelArc
+                        className={item.imageClassName}
+                        backgroundImage={item.image}
+                        backgroundSizes={item.imageSizes}
+                      />
+                    ) : item.image ? (
+                      <>
+                        <Image
+                          className={cn(
+                            "pointer-events-none absolute h-auto",
+                            item.imageClassName
+                          )}
+                          src={item.image}
+                          alt=""
+                          sizes={item.imageSizes}
+                          quality={100}
+                          aria-hidden="true"
+                        />
+                        {item.mascotEyes && (
+                          <ConnectMascotEyes className={item.imageClassName} />
+                        )}
+                      </>
+                    ) : null}
+                  </li>
+                </Reveal>
               )
             })}
           </ul>

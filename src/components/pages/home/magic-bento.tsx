@@ -15,15 +15,19 @@ const PARTICLE_COUNT = 12
 export interface IMagicBentoProps {
   children: ReactNode
   className?: string
-  /** spawn hover star particles and click ripples (spotlight + border glow
-   * always run). Turn off for content-heavy cards. */
+  /** spawn hover star particles and click ripples (the border glow always
+   * runs). Turn off for content-heavy cards. */
   particles?: boolean
+  /** show the soft cursor-following wash over the page. Turn off to keep
+   * only the border glow. */
+  spotlight?: boolean
 }
 
 function MagicBento({
   children,
   className,
   particles = true,
+  spotlight: showSpotlight = true,
 }: IMagicBentoProps) {
   const rootRef = useRef<HTMLDivElement>(null)
 
@@ -46,15 +50,19 @@ function MagicBento({
       return
     }
 
-    const spotlight = document.createElement("div")
-    spotlight.className = "magic-bento-spotlight"
-    document.body.appendChild(spotlight)
+    let spotlight: HTMLDivElement | null = null
+
+    if (showSpotlight) {
+      spotlight = document.createElement("div")
+      spotlight.className = "magic-bento-spotlight"
+      document.body.appendChild(spotlight)
+    }
 
     const proximity = SPOTLIGHT_RADIUS * 0.5
     const fadeDistance = SPOTLIGHT_RADIUS * 0.75
 
     const resetGlow = () => {
-      spotlight.style.opacity = "0"
+      if (spotlight) spotlight.style.opacity = "0"
       cards.forEach((card) => {
         card.style.setProperty("--glow-intensity", "0")
         card.classList.remove("is-glowing")
@@ -85,8 +93,10 @@ function MagicBento({
           return
         }
 
-        spotlight.style.left = `${clientX}px`
-        spotlight.style.top = `${clientY}px`
+        if (spotlight) {
+          spotlight.style.left = `${clientX}px`
+          spotlight.style.top = `${clientY}px`
+        }
 
         let minDistance = Infinity
 
@@ -123,15 +133,18 @@ function MagicBento({
           card.classList.toggle("is-glowing", intensity > 0.6)
         })
 
-        spotlight.style.opacity =
-          minDistance <= proximity
-            ? "0.8"
-            : minDistance <= fadeDistance
-              ? String(
-                  ((fadeDistance - minDistance) / (fadeDistance - proximity)) *
-                    0.8
-                )
-              : "0"
+        if (spotlight) {
+          spotlight.style.opacity =
+            minDistance <= proximity
+              ? "0.8"
+              : minDistance <= fadeDistance
+                ? String(
+                    ((fadeDistance - minDistance) /
+                      (fadeDistance - proximity)) *
+                      0.8
+                  )
+                : "0"
+        }
       })
     }
 
@@ -225,10 +238,10 @@ function MagicBento({
       cancelAnimationFrame(rafId)
       document.removeEventListener("mousemove", handleMouseMove)
       document.documentElement.removeEventListener("mouseleave", resetGlow)
-      spotlight.remove()
+      spotlight?.remove()
       cardCleanups.forEach((cleanup) => cleanup())
     }
-  }, [particles])
+  }, [particles, showSpotlight])
 
   return (
     <div className={cn("magic-bento", className)} ref={rootRef}>
