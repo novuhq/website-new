@@ -7,9 +7,9 @@ export const PRICING_HOSTING: Omit<IHostingProps, "className"> = {
   subtitle: "Same Novu either way.",
   description:
     "Start on Novu Cloud in minutes. Move inside your own network when compliance asks.",
-  annotation: ["Air-gapped", "installs supported."],
-  options: [
-    {
+  cloud: {
+    label: "Our cloud",
+    option: {
       id: "cloud",
       icon: "novu",
       eyebrow: "Every plan",
@@ -29,38 +29,27 @@ export const PRICING_HOSTING: Omit<IHostingProps, "className"> = {
         clickText: "start_for_free",
       },
     },
-    {
-      id: "open_source",
-      icon: "github",
-      eyebrow: "Free",
-      title: "Open source",
-      description: "Own the code. Run it free, anywhere.",
-      features: [
-        { label: "Full source on GitHub", marks: ["github"] },
-        { label: "Free to self-host, forever" },
-        { label: "Community support on Discord", marks: ["discord"] },
-      ],
-      cta: {
-        kind: "link",
-        label: "View on GitHub",
-        variant: "secondary",
-        href: String(ROUTE.github),
-        clickText: "view_on_github",
-        isExternal: true,
-      },
+  },
+  own: {
+    label: "Your cloud",
+    compare: {
+      label: "Open source vs Enterprise Self-hosted",
+      href: String(ROUTE.docsProjectDifferences),
+      clickText: "open_source_vs_enterprise_self_hosted",
     },
-    {
+    selfHosted: {
       id: "self_hosted",
       icon: "shield",
       eyebrow: "Enterprise",
       title: "Enterprise self-hosted",
       description: "Pass security review, keep data in-house.",
+      featuresLabel: "Open source, plus",
       features: [
+        { label: "SSO, RBAC and audit logs" },
+        { label: "Helm and Kubernetes tooling", marks: ["k8s", "helm"] },
+        { label: "Dedicated support, custom SLAs" },
         { label: "Multi-region or fully air-gapped" },
-        { label: "Data never leaves your network", isAccent: true },
-        { label: "SSO, RBAC and custom SLAs" },
-        { label: "Dedicated enterprise support" },
-        { label: "Helm and Kubernetes", marks: ["k8s", "helm"] },
+        { label: "Data never leaves your network" },
       ],
       cta: {
         kind: "scheduling",
@@ -70,5 +59,18 @@ export const PRICING_HOSTING: Omit<IHostingProps, "className"> = {
         source: "pricing_hosting_self_hosted",
       },
     },
-  ],
+    openSource: {
+      id: "open_source",
+      icon: "github",
+      eyebrow: "Free",
+      title: "Open source",
+      description:
+        "Own the code. Run it free, with community support on Discord.",
+      link: {
+        label: "View on GitHub",
+        href: String(ROUTE.github),
+        clickText: "view_on_github",
+      },
+    },
+  },
 }

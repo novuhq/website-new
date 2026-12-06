@@ -1,22 +1,57 @@
+import type { ReactNode } from "react"
+
 import { cn } from "@/lib/utils"
 import { Reveal } from "@/components/ui/reveal"
 
-import Annotation from "../annotation"
 import { PRICING_CONTAINER } from "../container"
 import SectionHeader from "../section-header"
-import HostCard from "./host-card"
+import { HostCard, HostLink, HostRow } from "./host-card"
 import type { IHostingProps } from "./types"
 
 const HEADING_ID = "pricing-hosting-heading"
 
-/** "Our cloud or yours": Novu Cloud, open source and enterprise self-hosted. */
+/** Dashed outline grouping the options that run in the same place. */
+function Zone({
+  className,
+  label,
+  aside,
+  delay,
+  children,
+}: {
+  className?: string
+  label: string
+  /** Sits opposite the label, e.g. a link comparing the zone's options. */
+  aside?: ReactNode
+  delay?: number
+  children: ReactNode
+}) {
+  return (
+    <Reveal
+      className={cn(
+        "flex flex-col gap-4 rounded-[1.25rem] border border-dashed border-gray-20 px-3 pt-4.5 pb-3",
+        className
+      )}
+      delay={delay}
+    >
+      <div className="flex min-h-5 flex-wrap items-center justify-between gap-x-4 gap-y-2 px-3">
+        <p className="font-geist-mono text-xs leading-none tracking-wider text-gray-50 uppercase">
+          {label}
+        </p>
+        {aside}
+      </div>
+      {children}
+    </Reveal>
+  )
+}
+
+/** "Our cloud or yours": Novu Cloud, enterprise self-hosted and open source. */
 function Hosting({
   className,
   title,
   subtitle,
   description,
-  annotation,
-  options,
+  cloud,
+  own,
 }: IHostingProps) {
   return (
     <section
@@ -31,26 +66,24 @@ function Hosting({
           descriptionClassName="max-w-115"
           headingId={HEADING_ID}
         />
-        <div className="relative mt-10 lg:mt-14">
-          <ul className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-            {options.map((option, index) => (
-              // The list item wraps Reveal rather than the other way round:
-              // merging Reveal onto a server-rendered child drops the card
-              // when that child is still streaming in.
-              <li key={option.id}>
-                <Reveal className="h-full" delay={index * 80}>
-                  <HostCard option={option} />
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-          <Annotation side="right" className="top-46">
-            {annotation.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
-          </Annotation>
+        <div className="mt-10 grid gap-5 lg:mt-14 lg:grid-cols-[25.1875rem_minmax(0,1fr)]">
+          <Zone label={cloud.label}>
+            <HostCard className="flex-1" option={cloud.option} />
+          </Zone>
+          <Zone
+            label={own.label}
+            aside={<HostLink link={own.compare} />}
+            delay={80}
+          >
+            <div className="flex flex-1 flex-col gap-3">
+              <HostCard
+                className="flex-1"
+                option={own.selfHosted}
+                layout="split"
+              />
+              <HostRow option={own.openSource} />
+            </div>
+          </Zone>
         </div>
       </div>
     </section>

@@ -161,15 +161,30 @@ export async function getPricing(
     section(
       heading(PRICING_HOSTING.title, PRICING_HOSTING.subtitle),
       escapeMarkdownText(PRICING_HOSTING.description),
-      ...PRICING_HOSTING.options.map((option) =>
-        section(
-          `### ${escapeMarkdownText(`${option.title} (${option.eyebrow})`)}`,
-          escapeMarkdownText(option.description),
-          bulletList(option.features.map((feature) => feature.label)),
-          option.cta.kind === "link"
-            ? formatMarkdownLink(option.cta.label, option.cta.href)
-            : escapeMarkdownText(option.cta.label)
+      ...[PRICING_HOSTING.cloud.option, PRICING_HOSTING.own.selfHosted].map(
+        (option) =>
+          section(
+            `### ${escapeMarkdownText(`${option.title} (${option.eyebrow})`)}`,
+            escapeMarkdownText(option.description),
+            option.featuresLabel &&
+              `${escapeMarkdownText(option.featuresLabel)}:`,
+            bulletList(option.features.map((feature) => feature.label)),
+            option.cta.kind === "link"
+              ? formatMarkdownLink(option.cta.label, option.cta.href)
+              : escapeMarkdownText(option.cta.label)
+          )
+      ),
+      section(
+        `### ${escapeMarkdownText(`${PRICING_HOSTING.own.openSource.title} (${PRICING_HOSTING.own.openSource.eyebrow})`)}`,
+        escapeMarkdownText(PRICING_HOSTING.own.openSource.description),
+        formatMarkdownLink(
+          PRICING_HOSTING.own.openSource.link.label,
+          PRICING_HOSTING.own.openSource.link.href
         )
+      ),
+      formatMarkdownLink(
+        PRICING_HOSTING.own.compare.label,
+        PRICING_HOSTING.own.compare.href
       )
     ),
     section(

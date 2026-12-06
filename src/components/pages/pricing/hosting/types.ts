@@ -7,8 +7,12 @@ export interface IHostFeature {
   label: string
   /** Small brand marks after the label. */
   marks?: readonly THostMark[]
-  /** Underlines the label in blue: the point the card is making. */
-  isAccent?: boolean
+}
+
+export interface IHostLink {
+  label: string
+  href: string
+  clickText: string
 }
 
 export type THostCta = {
@@ -17,25 +21,30 @@ export type THostCta = {
   variant: "primary" | "secondary"
   clickText: string
 } & (
-  | {
-      kind: "link"
-      href: string
-      /** Leaves for another site: shows the arrow-up-right. */
-      isExternal?: boolean
-    }
+  | { kind: "link"; href: string }
   // Opens the sales scheduling modal instead of navigating.
   | { kind: "scheduling"; source: string }
 )
 
-export interface IHostOption {
-  /** Also keys the card and its analytics location. */
+interface IHostBase {
+  /** Also keys the heading and its analytics location. */
   id: string
   icon: THostIcon
   eyebrow: string
   title: string
   description: string
+}
+
+export interface IHostOption extends IHostBase {
+  /** Heading above the list when it builds on another option. */
+  featuresLabel?: string
   features: readonly IHostFeature[]
   cta: THostCta
+}
+
+/** The compact option: no feature list, one outbound link. */
+export interface IHostRowOption extends IHostBase {
+  link: IHostLink
 }
 
 export interface IHostingProps {
@@ -43,7 +52,13 @@ export interface IHostingProps {
   title: string
   subtitle: string
   description: string
-  /** Margin note beside the cards, one entry per line. */
-  annotation: readonly string[]
-  options: readonly IHostOption[]
+  /** Novu runs it. */
+  cloud: { label: string; option: IHostOption }
+  /** You run it: the paid self-hosted build and the open-source core. */
+  own: {
+    label: string
+    compare: IHostLink
+    selfHosted: IHostOption
+    openSource: IHostRowOption
+  }
 }
