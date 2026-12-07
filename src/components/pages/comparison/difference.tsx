@@ -58,7 +58,7 @@ function Difference({ difference }: { difference: IComparisonDifference }) {
           <Button
             size="lg"
             variant="outline"
-            className="max-sm:h-10 max-sm:px-5 max-sm:text-xs max-2xs:w-full"
+            className="max-sm:h-10 max-sm:px-5 max-sm:text-sm max-2xs:w-full"
             asChild
           >
             <NextLink

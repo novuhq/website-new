@@ -157,7 +157,7 @@ export default async function IntegrationDetailPage({ params }: PageProps) {
             },
             {
               kind: "secondary-button",
-              label: "TALK TO US",
+              label: "Talk to us",
               href: ROUTE.contactUs,
             },
           ]}

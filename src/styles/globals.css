@@ -36,6 +36,7 @@
 
   --red-1: 340, 100%, 65%; /* red-1 */
 
+  --gray-05: 220 12% 5%; /* #0B0C0E */
   --gray-1: 0 0% 5%; /* #0D0D0D */
   --gray-2: 0 0% 10%; /* #1A1A1A */
   --gray-3: 0 0% 15%; /* #262626 */
@@ -160,6 +161,7 @@
   --color-chart-4: hsl(var(--chart-4));
   --color-chart-5: hsl(var(--chart-5));
 
+  --color-gray-05: hsl(var(--gray-05));
   --color-gray-1: hsl(var(--gray-1));
   --color-gray-2: hsl(var(--gray-2));
   --color-gray-3: hsl(var(--gray-3));
@@ -381,6 +383,121 @@
 [data-scroll-reveal="hidden"] {
   opacity: 0;
   translate: 0 0.75rem;
+}
+
+/* Raised button surface (Button variants "primary" and "secondary").
+   The gradient stops are registered colors so hover and press can ease
+   between gradients, which a plain background-image cannot do. */
+@property --button-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --button-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@utility button-surface {
+  border: 1px solid var(--button-border);
+  background-image: linear-gradient(
+    to bottom,
+    var(--button-from),
+    var(--button-to)
+  );
+  box-shadow: var(--button-shadow), var(--button-inset);
+  color: var(--button-text);
+  transition-property:
+    --button-from, --button-to, border-color, box-shadow, color, translate;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+
+  &::before {
+    display: none;
+  }
+
+  &:active:not(:disabled) {
+    translate: 0 0.5px;
+    transition-duration: 60ms;
+  }
+
+  &:focus-visible {
+    outline: 2px solid hsla(var(--blue-3), 0.85);
+    outline-offset: -1px;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 1;
+    box-shadow: none;
+  }
+}
+
+@utility button-primary {
+  --button-border: #ffffff;
+  --button-from: #ffffff;
+  --button-to: #ececee;
+  --button-text: #0a0a0c;
+  --button-shadow: 0 2px 3px rgb(0 0 0 / 0.25), 0 1px 0.5px rgb(0 0 0 / 0.5);
+  --button-inset: inset 0 1px 0 0 #ffffff;
+
+  &:hover {
+    --button-to: #f4f4f5;
+    --button-shadow: 0 4px 6px rgb(0 0 0 / 0.35), 0 1px 0.5px rgb(0 0 0 / 0.5);
+  }
+
+  &:active {
+    --button-border: #d4d4d8;
+    --button-from: #e4e4e7;
+    --button-to: #ececee;
+    --button-shadow: 0 0 0 0 transparent;
+    --button-inset: inset 0 1px 2px 0 rgb(0 0 0 / 0.1);
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    --button-border: rgb(255 255 255 / 0.3);
+    --button-from: rgb(255 255 255 / 0.3);
+    --button-to: rgb(236 236 238 / 0.3);
+    --button-text: rgb(10 10 12 / 0.55);
+  }
+}
+
+@utility button-secondary {
+  --button-border: rgb(255 255 255 / 0.13);
+  --button-from: #1c1d22;
+  --button-to: #141519;
+  --button-text: #ededef;
+  --button-shadow: 0 1px 1px rgb(0 0 0 / 0.5);
+  --button-inset: inset 0 1px 0 0 rgb(255 255 255 / 0.05);
+
+  &:hover {
+    --button-border: rgb(255 255 255 / 0.18);
+    --button-from: #232429;
+    --button-to: #1a1b20;
+    --button-text: #ffffff;
+    --button-shadow: 0 6px 7px rgb(0 0 0 / 0.3), 0 1px 1px rgb(0 0 0 / 0.5);
+    --button-inset: inset 0 1px 0 0 rgb(255 255 255 / 0.07);
+  }
+
+  &:active {
+    --button-border: rgb(255 255 255 / 0.06);
+    --button-from: #121317;
+    --button-to: #17181c;
+    --button-text: #d4d4d8;
+    --button-shadow: 0 0 0 0 transparent;
+    --button-inset: inset 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    --button-border: rgb(255 255 255 / 0.06);
+    --button-from: rgb(28 29 34 / 0.5);
+    --button-to: rgb(20 21 25 / 0.5);
+    --button-text: rgb(237 237 239 / 0.45);
+  }
 }
 
 @utility section-container {

@@ -503,8 +503,8 @@ function mcpBody() {
     ]),
     section("Start building with MCP", [
       "Connect your first AI agent in under 5 minutes.",
-      formatMarkdownLink("GET STARTED FREE", ROUTE.dashboard),
-      formatMarkdownLink("READ THE DOCS", ROUTE.docsMcp),
+      formatMarkdownLink("Get started free", ROUTE.dashboard),
+      formatMarkdownLink("Read the docs", ROUTE.docsMcp),
     ]),
   ].join("\n\n")
 }
@@ -515,7 +515,7 @@ function copilotBody() {
     "Describe the notification journey. Ship it the same day.",
     "Built for product managers. Tell Novu Copilot what you want in plain English, and it builds the workflow, following industry best practices.",
     [
-      formatMarkdownLink("start building for free", ROUTE.dashboardV2SignUp),
+      formatMarkdownLink("Start building for free", ROUTE.dashboardV2SignUp),
       formatMarkdownLink("See how it works", "#how-it-works"),
     ]
       .map((item) => `- ${item}`)
@@ -544,7 +544,7 @@ function copilotBody() {
     ]),
     section("Your next workflow is one prompt away.", [
       "Free to start, no credit card. BETA — we're shipping improvements weekly based on what product teams ask for.",
-      formatMarkdownLink("start shipping", ROUTE.dashboardV2SignUp),
+      formatMarkdownLink("Start shipping", ROUTE.dashboardV2SignUp),
     ]),
   ].join("\n\n")
 }

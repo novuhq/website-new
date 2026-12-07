@@ -31,7 +31,7 @@ function DashboardAction({ authState }: { authState: HeaderAuthState }) {
   if (authState === "signed-in") {
     return (
       <Button
-        className="h-11 rounded-sm px-5 text-base tracking-tighter normal-case"
+        className="h-10 rounded-sm px-5 text-base tracking-tighter normal-case"
         asChild
       >
         <NextLink href={ROUTE.dashboard}>Visit Dashboard</NextLink>
@@ -41,7 +41,7 @@ function DashboardAction({ authState }: { authState: HeaderAuthState }) {
 
   return (
     <Button
-      className="h-11 rounded-sm px-5 text-base tracking-tighter normal-case"
+      className="h-10 rounded-sm px-5 text-base tracking-tighter normal-case"
       asChild
     >
       <NextLink href={ROUTE.dashboardV2SignUp}>Sign up now</NextLink>

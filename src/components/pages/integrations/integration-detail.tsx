@@ -128,8 +128,8 @@ function IntegrationDetail({
               {heroTitle}
               <Button
                 variant="default"
-                size="none"
-                className="h-11 w-full rounded-md px-5 text-sm leading-none uppercase sm:w-fit"
+                size="lg"
+                className="w-full sm:w-fit"
                 asChild
               >
                 <NextLink

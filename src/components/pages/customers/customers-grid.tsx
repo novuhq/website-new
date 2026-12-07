@@ -151,9 +151,7 @@ export default function CustomersGrid({
       </ul>
       {allFilteredCustomers.length > shownAmount && (
         <Button
-          className={cn(
-            "mx-auto mt-8 flex !h-10 w-max !px-8 !text-xs xl:mt-10"
-          )}
+          className={cn("mx-auto mt-8 flex w-max px-8 xl:mt-10")}
           variant="outline"
           size="lg"
           onClick={() => setShownAmount((prev) => prev + shownCount)}

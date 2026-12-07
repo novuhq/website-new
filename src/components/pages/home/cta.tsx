@@ -1,3 +1,5 @@
+import type { ReactNode } from "react"
+
 import type { TSectionAction } from "@/types/common"
 import { DEFAULT_CONNECT_PROMPT } from "@/lib/connect-prompt"
 import { cn } from "@/lib/utils"
@@ -12,6 +14,8 @@ import CopyPromptButton from "./copy-prompt-button"
 
 interface ICTAProps {
   actions?: TSectionAction[]
+  /** Custom action row; replaces `actions` and the copy-command fallback. */
+  children?: ReactNode
   className?: string
   command?: string
   description: string
@@ -22,6 +26,7 @@ interface ICTAProps {
 
 function Cta({
   actions,
+  children,
   className,
   title,
   description,
@@ -51,9 +56,13 @@ function Cta({
           </p>
         </Reveal>
         <Reveal className="flex w-full justify-center" delay={160}>
-          {actions?.length ? (
+          {children ? (
+            <div className="mt-8 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row sm:gap-5">
+              {children}
+            </div>
+          ) : actions?.length ? (
             <ActionGroup
-              className="mt-8 gap-x-5 max-sm:w-full max-sm:flex-col md:gap-x-5 [&_[data-slot=button]]:h-11 [&_[data-slot=button]]:min-w-0 [&_[data-slot=button]]:rounded-md [&_[data-slot=button]]:px-5 [&_[data-slot=button]]:text-base [&_[data-slot=button]]:tracking-[-0.025em] [&_[data-slot=button]]:normal-case max-sm:[&_[data-slot=button]]:w-full"
+              className="mt-8 gap-x-5 max-sm:w-full max-sm:flex-col md:gap-x-5 [&_[data-slot=button]]:min-w-0 max-sm:[&_[data-slot=button]]:w-full"
               actions={actions}
             />
           ) : (
@@ -68,9 +77,9 @@ function Cta({
                 copiedContent={<AnimatedCopyCheck />}
               />
               <CopyPromptButton
-                className="h-11 w-full max-w-xs px-5 text-base leading-none font-medium tracking-[-0.4px] normal-case sm:w-39 [&_svg]:!size-3.5"
+                className="w-full max-w-xs sm:w-39 [&_svg]:!size-3.5"
                 variant={promptButtonVariant}
-                size="none"
+                size="lg"
                 resetInterval={2000}
                 value={prompt}
               />

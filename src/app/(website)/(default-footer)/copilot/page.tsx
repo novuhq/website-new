@@ -36,7 +36,7 @@ export default function CopilotPage() {
         actions={[
           {
             kind: "primary-button",
-            label: "start shipping",
+            label: "Start shipping",
             href: ROUTE.dashboardV2SignUp,
             openInNewTab: true,
             clickLocation: "copilot_cta",

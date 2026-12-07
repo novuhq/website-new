@@ -79,7 +79,7 @@ function WebChatBuilderTertiarySection({
         <CopyCommand
           command={section.command}
           className="min-w-0 sm:max-w-97.5 lg:mb-0.75 lg:shrink-0"
-          controlClassName="h-11 gap-0 border-gray-30 bg-black pl-3.5"
+          controlClassName="h-11.5 gap-0 border-gray-30 bg-black pl-3.5"
           commandClassName="font-geist-mono text-sm leading-none tracking-tighter text-white sm:text-base"
           copyButtonClassName="size-11 rounded-sm text-gray-70 [&_svg]:size-4"
         />

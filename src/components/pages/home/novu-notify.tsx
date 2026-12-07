@@ -81,11 +81,7 @@ function NovuNotify({
               </p>
 
               <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4 lg:justify-self-end lg:pt-2">
-                <Button
-                  className="h-11 w-full px-5 text-base leading-none tracking-tight normal-case sm:w-auto"
-                  size="sm"
-                  asChild
-                >
+                <Button className="w-full sm:w-auto" size="lg" asChild>
                   <NextLink
                     href={ROUTE.dashboardV2SignUp}
                     target="_blank"
@@ -97,9 +93,9 @@ function NovuNotify({
                   </NextLink>
                 </Button>
                 <Button
-                  className="h-11 w-full px-5 text-base leading-none tracking-tight normal-case sm:w-29.5"
+                  className="w-full sm:w-29.5"
                   variant="outline-transparent"
-                  size="sm"
+                  size="lg"
                   asChild
                 >
                   <NextLink
