@@ -465,8 +465,10 @@ test("finishes with accessible setup actions and one shared header and Connect f
     exact: true,
   })
   const prompt = cta.getByRole("button", { name: "Copy prompt", exact: true })
-  await expect(prompt).toHaveCSS("background-color", "rgb(255, 255, 255)")
-  await expect(prompt).toHaveCSS("color", "rgb(0, 0, 0)")
+  // The primary surface is painted as a gradient, so there is no flat
+  // background colour to read: check the surface class and its text colour.
+  await expect(prompt).toHaveClass(/\bbutton-primary\b/)
+  await expect(prompt).toHaveCSS("color", "rgb(10, 10, 12)")
   await expect(cta.locator("video")).toHaveCount(1)
   await expectReactHandlerReady(copy, "onClick")
   await copy.focus()
