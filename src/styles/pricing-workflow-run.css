@@ -1,0 +1,272 @@
+/* Pricing "Pay per workflow run" section:
+   - channel colors and the node card surface
+   - the run: each step goes "pending" -> "done" via data-state; the delays
+     below choreograph one step (connector draws, its end dot pops, the
+     border takes the channel color, the chip and its check appear)
+   - hover: the hovered step keeps its connector and chip, the rest dim
+   - the strip's edge fade and the counter tick
+   The timeline only flips data-state; see workflow-run/use-run-timeline.ts.
+   Reduced motion: the run never plays (it renders settled) and nothing
+   below transitions. */
+
+.workflow-run {
+  /* Figma channels/<name>/bg-solid */
+  --workflow-run-trigger: #71717a;
+  --workflow-run-in-app: #dd2450;
+  --workflow-run-email: #3b82f6;
+  --workflow-run-delay: #fb3747;
+  --workflow-run-push: #f97316;
+  --workflow-run-sms: #10b981;
+  --workflow-run-digest: #e12afb;
+  --workflow-run-chat: #8b5cf6;
+  --workflow-run-status: #22c55e;
+  --workflow-run-node-top: #18191f;
+  --workflow-run-node-bottom: #101116;
+  --workflow-run-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --workflow-run-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Strip ---------------------------------------------------------------------- */
+
+/* The design's edge fades sit at fixed distances from the center at 1920px;
+   max()/min() pull them inside the viewport on narrower screens so the very
+   edges always fade. */
+.workflow-run-strip {
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    to right,
+    transparent max(0%, calc(50% - 64.5rem)),
+    rgb(0 0 0 / 0.4) max(8%, calc(50% - 39.75rem)),
+    #000 max(14%, calc(50% - 29.875rem)),
+    #000 min(86%, calc(50% + 21.75rem)),
+    rgb(0 0 0 / 0.6) min(92%, calc(50% + 35.375rem)),
+    transparent min(100%, calc(50% + 63.8125rem))
+  );
+}
+
+.workflow-run-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Lets the first and last node scroll to the middle. */
+.workflow-run-track {
+  padding-inline: max(1.25rem, calc(50% - 6.625rem));
+}
+
+@media (width >= 80rem) {
+  .workflow-run-track {
+    padding-inline: 0;
+  }
+}
+
+/* Node ----------------------------------------------------------------------- */
+
+.workflow-run-node {
+  border-radius: 0.6875rem;
+}
+
+.workflow-run-node-surface {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    var(--workflow-run-node-top),
+    var(--workflow-run-node-bottom)
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 0.625rem 0.875rem rgb(0 0 0 / 0.5);
+}
+
+/* Two borders crossfade so the settled one is exactly the design's:
+   a neutral hairline while pending, the channel color once done. */
+.workflow-run-node-border {
+  position: absolute;
+  inset: -1px;
+  border: 1px solid;
+  border-radius: 0.6875rem;
+  pointer-events: none;
+}
+
+.workflow-run-node-border[data-tone="idle"] {
+  border-color: rgb(255 255 255 / 0.08);
+  opacity: 0;
+}
+
+.workflow-run-node-border[data-tone="lit"] {
+  border-color: color-mix(in srgb, var(--channel) 32%, transparent);
+}
+
+.workflow-run-tab {
+  padding: 0.1875rem 0.4375rem 0.25rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-bottom: 0;
+  border-radius: 0.375rem 0.375rem 0 0;
+  background-color: var(--workflow-run-node-top);
+}
+
+/* Chip ----------------------------------------------------------------------- */
+
+/* The check's exported box is 0.6px larger than its 8px slot on each side,
+   so the padding and gap give that back. */
+.workflow-run-chip {
+  gap: 0.275rem;
+  padding: 0.1875rem 0.4375rem 0.1875rem 0.4rem;
+  border-color: color-mix(in srgb, var(--workflow-run-status) 30%, transparent);
+  background-color: color-mix(
+    in srgb,
+    var(--workflow-run-status) 10%,
+    transparent
+  );
+  color: var(--workflow-run-status);
+}
+
+/* The check path is ~11.2 units long; 12 hides it completely. */
+.workflow-run-mark path {
+  stroke-dasharray: 12;
+  stroke-dashoffset: 0;
+}
+
+/* Connector ------------------------------------------------------------------ */
+
+/* The export is 4.5px wider than the gap on each side, so its end dots sit
+   centered on the node edges. */
+.workflow-run-connector {
+  left: -0.28125rem;
+}
+
+.workflow-run-connector [id="line"] {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.workflow-run-connector :is([id="port-out"], [id="port-in"]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Run: pending --------------------------------------------------------------- */
+
+/* Clearing for a replay is quick and all at once. */
+.workflow-run-step
+  :is(
+    .workflow-run-node-border,
+    .workflow-run-icon,
+    .workflow-run-chip,
+    .workflow-run-mark path,
+    .workflow-run-connector [id]
+  ) {
+  transition:
+    opacity 180ms ease-out,
+    transform 180ms ease-out,
+    stroke-dashoffset 180ms ease-out;
+}
+
+.workflow-run-step[data-state="pending"]
+  .workflow-run-node-border[data-tone="idle"] {
+  opacity: 1;
+}
+
+.workflow-run-step[data-state="pending"]
+  .workflow-run-node-border[data-tone="lit"] {
+  opacity: 0;
+}
+
+.workflow-run-step[data-state="pending"] .workflow-run-icon {
+  opacity: 0.4;
+}
+
+.workflow-run-step[data-state="pending"] .workflow-run-chip {
+  opacity: 0;
+  transform: translateY(0.25rem);
+}
+
+.workflow-run-step[data-state="pending"] .workflow-run-mark path {
+  stroke-dashoffset: 12;
+}
+
+.workflow-run-step[data-state="pending"] .workflow-run-connector [id="line"] {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.workflow-run-step[data-state="pending"]
+  .workflow-run-connector
+  :is([id="port-out"], [id="port-in"]) {
+  opacity: 0;
+  transform: scale(0);
+}
+
+/* Run: done ------------------------------------------------------------------ */
+
+/* One step, in order: the previous node's port pops, the line draws toward
+   this node, its port pops, the border takes the channel color, then the
+   chip rises and its check draws. */
+.workflow-run-step[data-state="done"] .workflow-run-connector [id="port-out"] {
+  transition:
+    opacity 160ms ease-out,
+    transform 220ms var(--workflow-run-pop);
+}
+
+.workflow-run-step[data-state="done"] .workflow-run-connector [id="line"] {
+  transition:
+    opacity 80ms ease-out 80ms,
+    transform 320ms var(--workflow-run-ease) 80ms;
+}
+
+.workflow-run-step[data-state="done"] .workflow-run-connector [id="port-in"] {
+  transition:
+    opacity 160ms ease-out 380ms,
+    transform 240ms var(--workflow-run-pop) 380ms;
+}
+
+.workflow-run-step[data-state="done"]
+  :is(.workflow-run-node-border, .workflow-run-icon) {
+  transition: opacity 320ms var(--workflow-run-ease) 400ms;
+}
+
+.workflow-run-step[data-state="done"] .workflow-run-chip {
+  transition:
+    opacity 260ms var(--workflow-run-ease) 440ms,
+    transform 260ms var(--workflow-run-ease) 440ms;
+}
+
+.workflow-run-step[data-state="done"] .workflow-run-mark path {
+  transition: stroke-dashoffset 300ms var(--workflow-run-ease) 520ms;
+}
+
+/* Hover ---------------------------------------------------------------------- */
+
+.workflow-run-dim {
+  transition: opacity 200ms ease-out;
+}
+
+@media (hover: hover) {
+  .workflow-run-steps:has(.workflow-run-step:hover)
+    .workflow-run-step:not(:hover)
+    .workflow-run-dim {
+    opacity: 0.4;
+  }
+}
+
+/* Counter -------------------------------------------------------------------- */
+
+.workflow-run-tick {
+  animation: workflow-run-tick 240ms var(--workflow-run-ease);
+}
+
+@keyframes workflow-run-tick {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+}
+
+/* Reduced motion ------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .workflow-run * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,48 @@
+/* Pricing "Compare plans" table: row hairlines and the hover light.
+   Each row cell draws its top hairline as a 1px strip, so the cells stay
+   transparent and never show seams. Only the hovered row lights up: the
+   lines above and below it catch a short glow under the cursor. MagicBento
+   supplies the cursor position per cell (--glow-x). */
+
+@property --pricing-row-glow {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.pricing-compare tbody tr {
+  transition: --pricing-row-glow 240ms ease-out;
+}
+
+/* The first row of each group is its heading. The row after the hovered one
+   owns the line below it. */
+@media (hover: hover) {
+  .pricing-compare tbody tr:not(:first-child):hover,
+  .pricing-compare tbody tr:not(:first-child):hover + tr {
+    --pricing-row-glow: 1;
+  }
+}
+
+.pricing-compare .magic-bento-card {
+  --row-hairline: rgb(28 29 34 / 0.5);
+
+  background:
+    radial-gradient(
+        7.5rem circle at var(--glow-x) 50%,
+        rgb(var(--mb-glow-rgb) / calc(var(--pricing-row-glow) * 0.5)) 0%,
+        transparent 100%
+      )
+      border-box top / 100% 1px no-repeat,
+    linear-gradient(var(--row-hairline), var(--row-hairline)) border-box top /
+      100% 1px no-repeat;
+}
+
+.pricing-compare .magic-bento-card.is-glowing {
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-compare tbody tr {
+    transition: none;
+  }
+}
