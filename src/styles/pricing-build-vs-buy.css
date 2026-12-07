@@ -1,0 +1,84 @@
+/* Pricing "build vs buy" table:
+   - first view: each row resolves top to bottom (x and "you build" copy
+     settle in dimmed, then the Novu check draws and its copy brightens)
+   - row hover: the job glyph goes full white and a hairline strike sweeps
+     across the "you build" copy
+   Reduced motion: the entrance never arms (useBelowFoldEntrance stays
+   "static") and nothing below transitions. */
+
+.bvb-table {
+  --bvb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --bvb-row-delay: calc(var(--bvb-row, 0) * 70ms);
+}
+
+/* The exported check path is ~14.3 units long; 16 hides it completely. */
+.bvb-check path {
+  stroke-dasharray: 16;
+  stroke-dashoffset: 0;
+}
+
+/* Entrance ------------------------------------------------------------------ */
+
+.bvb-table[data-entrance="hidden"] :is(.bvb-x, .bvb-build) {
+  opacity: 0;
+  translate: 0 0.25rem;
+}
+
+.bvb-table[data-entrance="hidden"] .bvb-check path {
+  stroke-dashoffset: 16;
+}
+
+.bvb-table[data-entrance="hidden"] .bvb-novu {
+  opacity: 0.35;
+}
+
+.bvb-table[data-entrance="shown"] :is(.bvb-x, .bvb-build) {
+  transition:
+    opacity 500ms var(--bvb-ease),
+    translate 500ms var(--bvb-ease);
+  transition-delay: var(--bvb-row-delay);
+}
+
+/* The Novu side follows once the row's "you build" side has settled. */
+.bvb-table[data-entrance="shown"] .bvb-check path {
+  transition: stroke-dashoffset 420ms var(--bvb-ease);
+  transition-delay: calc(var(--bvb-row-delay) + 240ms);
+}
+
+.bvb-table[data-entrance="shown"] .bvb-novu {
+  transition: opacity 420ms var(--bvb-ease);
+  transition-delay: calc(var(--bvb-row-delay) + 300ms);
+}
+
+/* Row hover ----------------------------------------------------------------- */
+
+/* A background line instead of text-decoration so it can sweep, and with
+   `slice` it runs line by line when the copy wraps. Sits at mid x-height. */
+.bvb-strike {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 58%;
+  background-size: 0% 1px;
+  box-decoration-break: slice;
+  -webkit-box-decoration-break: slice;
+}
+
+@media (hover: hover) {
+  .bvb-row:hover .bvb-strike {
+    background-size: 100% 1px;
+  }
+
+  .bvb-row:hover .bvb-job-icon {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bvb-strike {
+    transition: background-size 200ms var(--bvb-ease);
+  }
+
+  .bvb-job-icon {
+    transition: opacity 200ms var(--bvb-ease);
+  }
+}

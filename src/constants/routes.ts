@@ -158,6 +158,7 @@ export const ROUTE: Record<string, Route<string> | URL> = {
   docsMcp: "https://docs.novu.co/platform/additional-resources/mcp",
   docsNotifications: "https://docs.novu.co/platform/sdks/react",
   docsOverview: "https://docs.novu.co/platform",
+  docsProjectDifferences: "https://docs.novu.co/community/project-differences",
   docsProviders:
     "https://docs.novu.co/platform/integrations?utm_campaign=website",
   docsQuickStart:

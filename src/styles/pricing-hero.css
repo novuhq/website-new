@@ -1,0 +1,124 @@
+/* Pricing hero: plan cards and the self-hosted panel.
+   - hairline borders that brighten on hover and catch the cursor line glow
+   - the usage meter filling left to right on first view
+   - the includes checks drawing in on first view */
+
+/* Card lines ---------------------------------------------------------------- */
+
+@property --pricing-card-line {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: rgb(42 43 51);
+}
+
+/* Same recipe as the home compliance panel (see MagicBento): the border is a
+   border-box background so the cursor glow can travel along it. */
+.pricing-hero-card.magic-bento-card {
+  --line-glow-strength: 0.3;
+  --pricing-card-line: hsl(var(--gray-20));
+
+  background:
+    linear-gradient(hsl(var(--gray-05)), hsl(var(--gray-05))) padding-box,
+    radial-gradient(
+        var(--glow-radius) circle at var(--glow-x) var(--glow-y),
+        rgb(
+            var(--mb-glow-rgb) /
+              calc(var(--glow-intensity) * var(--line-glow-strength))
+          )
+          0%,
+        transparent 50%
+      )
+      border-box,
+    linear-gradient(var(--pricing-card-line), var(--pricing-card-line))
+      border-box;
+  transition:
+    --pricing-card-line 240ms ease-out,
+    box-shadow 0.3s ease;
+}
+
+.pricing-hero-card.magic-bento-card:hover {
+  --pricing-card-line: hsl(var(--gray-30));
+}
+
+/* The recommended plan keeps its blue line; hover only lifts it a touch. */
+.pricing-hero-card.magic-bento-card[data-recommended="true"] {
+  --pricing-card-line: hsl(var(--blue-3));
+}
+
+.pricing-hero-card.magic-bento-card[data-recommended="true"]:hover {
+  --pricing-card-line: hsl(224 81% 68%);
+}
+
+.pricing-hero-card.magic-bento-card.is-glowing {
+  box-shadow: none;
+}
+
+/* Keep the copy at its own colours on hover; only the line reacts. */
+.pricing-hero-card.magic-bento-card :is(h2, h3, p),
+.pricing-hero-card.magic-bento-card:hover :is(h2, h3, p) {
+  color: revert-layer;
+}
+
+/* Usage meter --------------------------------------------------------------- */
+
+/* Lit segments fade in left to right. The animation is on from the server
+   render so a meter already in view fills on first paint; one that starts
+   below the fold waits (`data-fill="wait"`) and restarts when it arrives. */
+.pricing-meter-fill {
+  animation: pricing-meter-fill 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(160ms + var(--i) * 14ms);
+}
+
+.pricing-meter[data-fill="wait"] .pricing-meter-fill {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes pricing-meter-fill {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Includes checks ----------------------------------------------------------- */
+
+/* The tick is ~14 units long; draw it with a short stagger down the list. */
+.pricing-check path {
+  stroke-dasharray: 15;
+  animation: pricing-check-draw 360ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation-delay: calc(240ms + var(--i) * 50ms);
+}
+
+.pricing-includes[data-draw="wait"] .pricing-check path {
+  animation: none;
+  stroke-dashoffset: 15;
+}
+
+@keyframes pricing-check-draw {
+  from {
+    stroke-dashoffset: 15;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-meter-fill,
+  .pricing-check path {
+    animation: none;
+  }
+
+  .pricing-meter[data-fill="wait"] .pricing-meter-fill {
+    opacity: 1;
+  }
+
+  .pricing-includes[data-draw="wait"] .pricing-check path {
+    stroke-dashoffset: 0;
+  }
+}

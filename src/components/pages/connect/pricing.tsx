@@ -13,19 +13,12 @@ import teamIcon from "@/svgs/icons/team.inline.svg"
 import chatIcon from "@/svgs/icons/сhat.inline.svg"
 
 import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
 
 const CARD_BACKGROUND =
   "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 292 482' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='0.11999999731779099'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-2.1959e-14 26.832 -39.812 -1.6095e-14 238.14 16.473)'><stop stop-color='rgba(102,122,152,1)' offset='0'/><stop stop-color='rgba(102,122,152,0)' offset='0.88967'/></radialGradient></defs></svg>\"), linear-gradient(90deg, rgba(15, 15, 21, 0.8) 0%, rgba(15, 15, 21, 0.8) 100%)"
 const BANNER_BACKGROUND =
   "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 1216 184' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='0.11999999731779099'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(53.85 25.866 -418.66 1982.6 523 -33.181)'><stop stop-color='rgba(102,122,152,1)' offset='0'/><stop stop-color='rgba(102,122,152,0)' offset='0.88967'/></radialGradient></defs></svg>\"), linear-gradient(90deg, rgba(15, 15, 21, 0.8) 0%, rgba(15, 15, 21, 0.8) 100%)"
-const BUTTON_BACKGROUND =
-  "linear-gradient(221.861deg, rgba(176, 166, 191, 0.06) 8.6198%, rgba(176, 166, 191, 0.03) 113.79%)"
-const BUTTON_HOVER_BACKGROUND =
-  "linear-gradient(221.861deg, rgba(176, 166, 191, 0.18) 8.6198%, rgba(176, 166, 191, 0.08) 113.79%)"
-const BANNER_BUTTON_BACKGROUND =
-  "linear-gradient(237.74deg, rgba(176, 166, 191, 0.06) 8.6198%, rgba(176, 166, 191, 0.03) 113.79%)"
-const BANNER_BUTTON_HOVER_BACKGROUND =
-  "linear-gradient(237.74deg, rgba(176, 166, 191, 0.18) 8.6198%, rgba(176, 166, 191, 0.08) 113.79%)"
 
 type PricingIconSource = StaticImageData | string
 
@@ -127,29 +120,22 @@ function PricingButton({
   clickText: string
 }) {
   return (
-    <NextLink
-      href={ROUTE.connectApp}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(
-        "group/button relative flex h-11.5 w-full items-center justify-center overflow-visible rounded-md px-6 py-4 text-center text-sm leading-none font-medium tracking-normal uppercase transition-[background,border-color,color] duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-lagune-3/40 motion-reduce:transition-none",
-        featured
-          ? "bg-white px-5 text-black hover:bg-gray-10"
-          : "border border-[#534b5d] text-white hover:border-[#686170] focus-visible:border-[#686170]"
-      )}
-      style={featured ? undefined : { backgroundImage: BUTTON_BACKGROUND }}
-      data-click-location="connect_pricing"
-      data-click-text={clickText}
+    <Button
+      className="w-full"
+      variant={featured ? "primary" : "secondary"}
+      size="lg"
+      asChild
     >
-      {!featured && (
-        <span
-          className="pointer-events-none absolute inset-0 rounded-md opacity-0 transition-opacity duration-200 ease-out group-hover/button:opacity-100 group-focus-visible/button:opacity-100 motion-reduce:transition-none"
-          style={{ backgroundImage: BUTTON_HOVER_BACKGROUND }}
-          aria-hidden
-        />
-      )}
-      <span className="relative z-10">{children}</span>
-    </NextLink>
+      <NextLink
+        href={ROUTE.connectApp}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-click-location="connect_pricing"
+        data-click-text={clickText}
+      >
+        {children}
+      </NextLink>
+    </Button>
   )
 }
 
@@ -361,20 +347,15 @@ function EnterpriseBanner() {
         ))}
       </div>
 
-      <NextLink
-        href={ROUTE.contactUs}
-        className="group/button relative mt-6 inline-flex h-11.5 w-34.5 items-center justify-center overflow-visible rounded-md border border-[#534b5d] px-0 py-4 text-center text-sm leading-none font-medium tracking-normal text-white uppercase transition-[border-color] duration-200 ease-out outline-none hover:border-[#686170] focus-visible:border-[#686170] focus-visible:ring-2 focus-visible:ring-lagune-3/40 motion-reduce:transition-none lg:absolute lg:top-26.25 lg:right-7.75 lg:mt-0"
-        style={{ backgroundImage: BANNER_BUTTON_BACKGROUND }}
-        data-click-location="connect_pricing"
-        data-click-text="contact_us"
-      >
-        <span
-          className="pointer-events-none absolute inset-0 rounded-md opacity-0 transition-opacity duration-200 ease-out group-hover/button:opacity-100 group-focus-visible/button:opacity-100 motion-reduce:transition-none"
-          style={{ backgroundImage: BANNER_BUTTON_HOVER_BACKGROUND }}
-          aria-hidden
-        />
-        <span className="relative z-10">Contact us</span>
-      </NextLink>
+      <Button className="mt-6" variant="secondary" size="lg" asChild>
+        <NextLink
+          href={ROUTE.contactUs}
+          data-click-location="connect_pricing"
+          data-click-text="contact_us"
+        >
+          Contact us
+        </NextLink>
+      </Button>
     </div>
   )
 }
