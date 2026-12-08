@@ -1,4 +1,5 @@
 import { ROUTE } from "@/constants/routes"
+import { SELF_HOSTED_RUNS_ON } from "@/data/pages/pricing/hero"
 
 import type { IHostingProps } from "@/components/pages/pricing/hosting/types"
 
@@ -32,18 +33,19 @@ export const PRICING_HOSTING: Omit<IHostingProps, "className"> = {
   },
   own: {
     label: "Your cloud",
+    runsOn: SELF_HOSTED_RUNS_ON,
     compare: {
-      label: "Open source vs Enterprise Self-hosted",
+      label: "Community vs Enterprise Edition",
       href: String(ROUTE.docsProjectDifferences),
-      clickText: "open_source_vs_enterprise_self_hosted",
+      clickText: "community_vs_enterprise_edition",
     },
     selfHosted: {
       id: "self_hosted",
       icon: "shield",
-      eyebrow: "Enterprise",
-      title: "Enterprise self-hosted",
+      eyebrow: "Self-hosted",
+      title: "Novu Enterprise Edition",
       description: "Pass security review, keep data in-house.",
-      featuresLabel: "Open source, plus",
+      featuresLabel: "Community Edition, plus",
       features: [
         { label: "SSO, RBAC and audit logs" },
         { label: "Helm and Kubernetes tooling", marks: ["k8s", "helm"] },
@@ -63,9 +65,9 @@ export const PRICING_HOSTING: Omit<IHostingProps, "className"> = {
       id: "open_source",
       icon: "github",
       eyebrow: "Free",
-      title: "Open source",
+      title: "Novu Community Edition",
       description:
-        "Own the code. Run it free, with community support on Discord.",
+        "Open source and free to run, with community support on Discord.",
       link: {
         label: "View on GitHub",
         href: String(ROUTE.github),

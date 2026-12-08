@@ -29,7 +29,7 @@ export const PRICING_FAQ = {
       {
         question: "Can I use Novu for free?",
         answer:
-          "Yes. Novu Cloud is free up to 10,000 workflow runs a month, no credit card required. You can also self-host the open-source Novu Project.",
+          "Yes. Novu Cloud is free up to 10,000 workflow runs a month, no credit card required. You can also self-host the open-source Novu Community Edition.",
       },
       {
         question: "Do you offer annual or volume discounts?",
@@ -39,7 +39,7 @@ export const PRICING_FAQ = {
       {
         question: "Can I self-host Novu?",
         answer:
-          "Yes. The open-source Novu Project is yours to run. Enterprise Self-Hosted adds SSO, RBAC, audit logs, Helm and Kubernetes tooling, and priority support.",
+          "Yes. Novu Community Edition is open source and yours to run. Novu Enterprise Edition adds SSO, RBAC, audit logs, Helm and Kubernetes tooling, and priority support.",
       },
       {
         question: "Which regions do you support?",
@@ -53,7 +53,7 @@ export const PRICING_FAQ = {
       {
         question: "What is your SLA?",
         answer:
-          "Cloud uptime SLA is 99% on Free, 99.9% on Pro and Team, and custom on Enterprise. Team and Enterprise include a support response SLA, and Enterprise adds a private Slack channel. Free and the open-source project are supported on Discord.",
+          "Cloud uptime SLA is 99% on Free, 99.9% on Pro and Team, and custom on Enterprise. Team and Enterprise include a support response SLA, and Enterprise adds a private Slack channel. Free and Community Edition are supported on Discord.",
       },
     ],
   },

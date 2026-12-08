@@ -14,7 +14,7 @@ import YourDataIcon from "@/svgs/pages/pricing/hero/your-data.inline.svg"
 import { cn } from "@/lib/utils"
 import BookADemoSchedulingButton from "@/components/pages/book-a-demo/scheduling-button"
 
-const SPEC_ICONS: Record<
+export const SPEC_ICONS: Record<
   IPricingHeroSpec["values"][number]["icon"],
   typeof AwsLogo
 > = {
@@ -29,7 +29,7 @@ const SPEC_ICONS: Record<
 }
 
 // Logos sit in a 16px slot, line icons in a 14px one, as in the design.
-const LINE_ICONS = new Set(["on-prem", "topology", "your-data"])
+export const LINE_ICONS = new Set<string>(["on-prem", "topology", "your-data"])
 
 // Inner rules are a step quieter than the panel's outer line.
 const SPEC_LINE = "border-[#1c1d22]"

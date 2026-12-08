@@ -123,6 +123,7 @@ export const COMPARE_GROUPS: readonly ICompareGroup[] = [
     rows: [
       { label: "<Inbox /> component", values: ALL },
       { label: "<Preferences /> component", values: ALL },
+      { label: "<Subscription /> component", values: ALL, hint: "A subscribe button that lets users follow or mute a topic." },
       { label: "Headless components", values: ALL },
       { label: "Snooze duration", values: ["24h", "90 days", "90 days", "Custom"] },
       { label: "Inbox feed retention", values: ["30 days", "90 days", "90 days", "Custom"] },
@@ -155,7 +156,7 @@ export const COMPARE_GROUPS: readonly ICompareGroup[] = [
       { label: "Custom security reviews", values: ENTERPRISE_ONLY },
       { label: "DPA", values: ["Standard", "Standard", "Standard", "Custom"] },
       { label: "Uptime SLA", values: ["99%", "99.9%", "99.9%", "Custom"] },
-      { label: "Support", values: ["Community", "Chat & email", "Priority email", "Priority Slack & email"] },
+      { label: "Support", values: ["Community", "Chat & email", "Priority chat & email", "Priority Slack & email"] },
       { label: "Support response SLA", values: [false, false, "48h", "24h"] },
     ],
   },
@@ -176,8 +177,8 @@ export const COMPARE_GROUPS: readonly ICompareGroup[] = [
     title: "Hosting",
     icon: "hosting",
     rows: [
-      { label: "Our cloud: Novu Cloud", values: ALL },
-      { label: "Your cloud: Enterprise self-hosted", values: ENTERPRISE_ONLY },
+      { label: "Novu Cloud", values: ALL },
+      { label: "Self-hosted (Enterprise Edition)", values: ENTERPRISE_ONLY },
     ],
   },
 ]

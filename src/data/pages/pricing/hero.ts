@@ -66,9 +66,20 @@ export interface IPricingHero {
   brandsLabel: string
 }
 
+/** Where a self-hosted Novu runs; also shown in the hosting section. */
+export const SELF_HOSTED_RUNS_ON = {
+  label: "Runs on",
+  values: [
+    { label: "AWS", icon: "aws" },
+    { label: "Google Cloud", icon: "gcp" },
+    { label: "Azure", icon: "azure" },
+    { label: "On-prem", icon: "on-prem" },
+  ],
+} as const satisfies IPricingHeroSpec
+
 export const PRICING_HERO: IPricingHero = {
-  title: "Pay once per workflow run.",
-  titleMuted: "Send every message it takes.",
+  title: "Pay for the workflow,",
+  titleMuted: "not every message in it.",
   description:
     "The fallback email, the SMS and the push inside a run cost nothing extra.",
   perks: [
@@ -144,20 +155,12 @@ export const PRICING_HERO: IPricingHero = {
   },
   freePriceLabel: "Free plan price",
   selfHosted: {
-    eyebrow: "Enterprise self-hosted",
+    eyebrow: "Novu Enterprise Edition",
     title: "Run Novu inside your",
     titleMuted: "own infrastructure.",
     cta: "Book a meeting",
     specs: [
-      {
-        label: "Runs on",
-        values: [
-          { label: "AWS", icon: "aws" },
-          { label: "Google Cloud", icon: "gcp" },
-          { label: "Azure", icon: "azure" },
-          { label: "On-prem", icon: "on-prem" },
-        ],
-      },
+      SELF_HOSTED_RUNS_ON,
       {
         label: "Deploys with",
         values: [

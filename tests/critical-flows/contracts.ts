@@ -18,7 +18,7 @@ export const navigationContract = {
   route: "/",
   heading: "Connect your AI agents and products to customers",
   destination: destinations.pricing,
-  destinationHeading: "Pay once per workflow run. Send every message it takes.",
+  destinationHeading: "Pay for the workflow, not every message in it.",
   authLinks: {
     desktop: [{ name: "Sign up now", href: destinations.dashboard }],
     desktopSignedIn: [
@@ -168,7 +168,7 @@ export const pricingContract = {
   priority: "P0",
   mode: "navigate",
   route: destinations.pricing,
-  heading: "Pay once per workflow run. Send every message it takes.",
+  heading: "Pay for the workflow, not every message in it.",
   selfServePlans: [
     { name: "Free", cta: "Start for free" },
     { name: "Pro", cta: "Get started" },

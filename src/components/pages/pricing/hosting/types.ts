@@ -1,3 +1,5 @@
+import type { IPricingHeroSpec } from "@/data/pages/pricing/hero"
+
 import type { HOST_ICONS, HOST_MARKS } from "./host-card"
 
 export type THostIcon = keyof typeof HOST_ICONS
@@ -57,6 +59,8 @@ export interface IHostingProps {
   /** You run it: the paid self-hosted build and the open-source core. */
   own: {
     label: string
+    /** Whose cloud "yours" can be, as in the hero's self-hosted panel. */
+    runsOn: IPricingHeroSpec
     compare: IHostLink
     selfHosted: IHostOption
     openSource: IHostRowOption

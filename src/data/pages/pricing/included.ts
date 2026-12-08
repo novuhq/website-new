@@ -40,7 +40,7 @@ export const INCLUDED_FEATURES: readonly IIncludedFeature[] = [
   { title: "<Preferences /> component", description: "Per-user channel controls.", icon: "preferences" },
   { title: "Digests and delays", description: "Batch events, send on time.", icon: "digest" },
   { title: "Code-first workflows", description: "Code or visual, your call.", icon: "code" },
-  { title: "Topics", description: "Broadcast to any group.", icon: "topics" },
+  { title: "Topics and <Subscription />", description: "Groups users can subscribe to.", icon: "topics" },
   { title: "HTTP step", description: "Call your APIs mid-workflow.", icon: "http" },
   { title: "Block email editor", description: "Branded emails from blocks.", icon: "email-editor" },
   { title: "MFA and SSO", description: "Google and GitHub sign-in.", icon: "auth", marks: ["google", "github"] },
