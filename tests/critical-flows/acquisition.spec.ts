@@ -18,32 +18,26 @@ test.describe("critical acquisition journeys", () => {
       page.getByRole("heading", { level: 1, name: pricingContract.heading })
     ).toBeVisible()
 
-    for (const planName of pricingContract.selfServePlans) {
-      const plan = page.locator("li").filter({
-        has: page.getByRole("heading", {
-          level: 3,
-          name: planName,
-          exact: true,
-        }),
+    const planCard = (name: string) =>
+      page.getByRole("article").filter({
+        has: page.getByRole("heading", { level: 2, name, exact: true }),
       })
+
+    for (const plan of pricingContract.selfServePlans) {
       await expect(
-        plan.getByRole("link", { name: "Get started", exact: true })
+        planCard(plan.name).getByRole("link", { name: plan.cta, exact: true })
       ).toHaveAttribute("href", destinations.dashboard)
     }
 
-    const enterprisePlan = page.locator("li").filter({
-      has: page.getByRole("heading", {
-        level: 3,
-        name: pricingContract.enterprisePlan,
+    await planCard(pricingContract.enterprisePlan.name)
+      .getByRole("button", {
+        name: pricingContract.enterprisePlan.cta,
         exact: true,
-      }),
-    })
-    await enterprisePlan
-      .getByRole("link", { name: "Contact us", exact: true })
+      })
       .click()
     await expect(
       page.locator('[data-cal-namespace="novu-meeting"]')
-    ).toHaveAttribute("data-cal-link", /utm_source=pricing_card_enterprise/)
+    ).toHaveAttribute("data-cal-link", /utm_source=pricing_hero_enterprise/)
     expectHealthyPage(applicationErrors)
   })
 })

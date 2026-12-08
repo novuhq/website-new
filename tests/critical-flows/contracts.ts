@@ -18,7 +18,7 @@ export const navigationContract = {
   route: "/",
   heading: "Connect your AI agents and products to customers",
   destination: destinations.pricing,
-  destinationHeading: "Flexible pricing for companies and developers",
+  destinationHeading: "Pay for the workflow, not every message in it.",
   authLinks: {
     desktop: [{ name: "Sign up now", href: destinations.dashboard }],
     desktopSignedIn: [
@@ -168,9 +168,13 @@ export const pricingContract = {
   priority: "P0",
   mode: "navigate",
   route: destinations.pricing,
-  heading: "Flexible pricing for companies and developers",
-  selfServePlans: ["Free", "Pro", "Team"],
-  enterprisePlan: "Enterprise",
+  heading: "Pay for the workflow, not every message in it.",
+  selfServePlans: [
+    { name: "Free", cta: "Start for free" },
+    { name: "Pro", cta: "Get started" },
+    { name: "Team", cta: "Get started" },
+  ],
+  enterprisePlan: { name: "Enterprise", cta: "Talk to sales" },
 } as const
 
 export const webChatContract = {
