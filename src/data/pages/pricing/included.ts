@@ -45,5 +45,5 @@ export const INCLUDED_FEATURES: readonly IIncludedFeature[] = [
   { title: "Block email editor", description: "Branded emails from blocks.", icon: "email-editor" },
   { title: "MFA and SSO", description: "Google and GitHub sign-in.", icon: "auth", marks: ["google", "github"] },
   { title: "US and EU regions", description: "Keep data in the US or EU.", icon: "regions" },
-  { title: "99.9% uptime SLA", description: "The same on every plan.", icon: "uptime" },
+  { title: "Uptime SLA", description: "99% on Free, 99.9% from Pro.", icon: "uptime" },
 ]

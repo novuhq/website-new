@@ -51,13 +51,19 @@ export const PRICING_BUILD_VS_BUY: Omit<IBuildVsBuyProps, "className"> = {
       icon: "logs",
       job: "Logs and debugging",
       build: "Tracing you build, host and pay for",
-      novu: "Activity feed, 24 hours to 90 days",
+      novu: "Activity feed for every workflow run",
     },
     {
       icon: "compliance",
       job: "Compliance",
       build: "Audits you run every year",
       novu: "SOC 2, ISO 27001, HIPAA BAA",
+    },
+    {
+      icon: "enterprise",
+      job: "Enterprise readiness",
+      build: "Roles, SSO and an audit trail you wire up",
+      novu: "RBAC, SSO and audit logs, built in",
     },
     {
       icon: "cost",

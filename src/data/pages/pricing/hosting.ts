@@ -18,7 +18,7 @@ export const PRICING_HOSTING: Omit<IHostingProps, "className"> = {
       features: [
         { label: "Nothing to deploy or maintain" },
         { label: "Data stays in the US or EU" },
-        { label: "99.9% uptime SLA" },
+        { label: "99.9% uptime SLA from Pro" },
         { label: "SOC 2 and ISO 27001 reports from Team" },
       ],
       cta: {

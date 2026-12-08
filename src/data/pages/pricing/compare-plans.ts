@@ -154,8 +154,8 @@ export const COMPARE_GROUPS: readonly ICompareGroup[] = [
       { label: "HIPAA BAA", values: ENTERPRISE_ONLY },
       { label: "Custom security reviews", values: ENTERPRISE_ONLY },
       { label: "DPA", values: ["Standard", "Standard", "Standard", "Custom"] },
-      { label: "Uptime SLA", values: ["99.9%", "99.9%", "99.9%", "Custom"] },
-      { label: "Support", values: ["Community", "Chat & email", "Slack & email", "Priority Slack & email"] },
+      { label: "Uptime SLA", values: ["99%", "99.9%", "99.9%", "Custom"] },
+      { label: "Support", values: ["Community", "Chat & email", "Priority email", "Priority Slack & email"] },
       { label: "Support response SLA", values: [false, false, "48h", "24h"] },
     ],
   },
@@ -176,8 +176,8 @@ export const COMPARE_GROUPS: readonly ICompareGroup[] = [
     title: "Hosting",
     icon: "hosting",
     rows: [
-      { label: "Novu Cloud", values: ALL },
-      { label: "Self-hosted (Enterprise)", values: ENTERPRISE_ONLY },
+      { label: "Our cloud: Novu Cloud", values: ALL },
+      { label: "Your cloud: Enterprise self-hosted", values: ENTERPRISE_ONLY },
     ],
   },
 ]

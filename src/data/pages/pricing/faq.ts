@@ -53,7 +53,7 @@ export const PRICING_FAQ = {
       {
         question: "What is your SLA?",
         answer:
-          "Cloud uptime SLA is 99.9% on every plan. Team and Enterprise include a support ticket SLA and a private Slack channel. Free and the open-source project are supported on Discord.",
+          "Cloud uptime SLA is 99% on Free, 99.9% on Pro and Team, and custom on Enterprise. Team and Enterprise include a support response SLA, and Enterprise adds a private Slack channel. Free and the open-source project are supported on Discord.",
       },
     ],
   },

@@ -67,10 +67,10 @@ export interface IPricingHero {
 }
 
 export const PRICING_HERO: IPricingHero = {
-  title: "Pricing that never punishes",
-  titleMuted: "reliable notifications.",
+  title: "Pay once per workflow run.",
+  titleMuted: "Send every message it takes.",
   description:
-    "You pay per workflow run. The fallback email, the SMS and the push inside it cost nothing extra.",
+    "The fallback email, the SMS and the push inside a run cost nothing extra.",
   perks: [
     "No credit card",
     "10,000 runs free, monthly",
