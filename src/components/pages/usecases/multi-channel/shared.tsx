@@ -4,6 +4,7 @@ import type { IMultiChannelAction } from "@/data/pages/usecase-multi-channel"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { Link } from "@/components/ui/link"
 
 /** Shared section frame: 768px up to lg, then the 1280px Figma content box. */
 export const CONTAINER = "mx-auto w-full max-w-3xl px-5 md:px-8 lg:max-w-336"
@@ -50,6 +51,8 @@ interface IActionButtonProps {
   section: string
   variant: "primary" | "secondary"
   className?: string
+  /** Analytics prefix; other use case pages that reuse this frame pass their own. */
+  clickLocationPrefix?: string
 }
 
 export function ActionButton({
@@ -57,10 +60,11 @@ export function ActionButton({
   section,
   variant,
   className,
+  clickLocationPrefix = CLICK_LOCATION_PREFIX,
 }: IActionButtonProps) {
   const isExternal = !action.href.startsWith("/")
   const trackingProps = {
-    "data-click-location": `${CLICK_LOCATION_PREFIX}_${section}`,
+    "data-click-location": `${clickLocationPrefix}_${section}`,
     "data-click-text": action.clickText,
   }
 
@@ -82,4 +86,22 @@ export function ActionButton({
       )}
     </Button>
   )
+}
+
+const INLINE_LINK = /(\[[^\]]+\]\([^)]+\))/
+const LINK_PARTS = /^\[([^\]]+)\]\(([^)]+)\)$/
+
+/** Renders the FAQ copy's [text](url) marks as links. */
+export function RichText({ text }: { text: string }) {
+  return text.split(INLINE_LINK).map((part, index) => {
+    const link = LINK_PARTS.exec(part)
+
+    return link ? (
+      <Link className="inline" href={link[2]} size="none" key={index}>
+        {link[1]}
+      </Link>
+    ) : (
+      part
+    )
+  })
 }
