@@ -12,6 +12,7 @@ const textClassNames: Record<IndexPictureSectionData["id"], string> = {
   application: "pt-0 pb-36 sm:pb-28 md:py-32 lg:py-46",
   management: "pt-0 pb-32 sm:pb-20 md:py-10 lg:py-20",
   content: "pt-0 pb-20 md:py-32 lg:py-72",
+  "multi-tenancy": "mt-36 pt-0 pb-8 md:mt-0 md:py-24 lg:py-32",
 }
 
 const imageClassNames: Record<IndexPictureSectionData["id"], string> = {
@@ -24,6 +25,8 @@ const imageClassNames: Record<IndexPictureSectionData["id"], string> = {
     "w-[150%] -translate-x-[calc(50%+49px)] -translate-y-[calc(50%+111px)] sm:w-[130%] md:w-[800px] lg:w-[919px] lg:-translate-x-[calc(50%+19px)]",
   content:
     "w-[150%] -translate-x-[calc(50%-55px)] -translate-y-[calc(50%-20px)] min-[501px]:w-[130%] md:w-[700px] md:-translate-y-[calc(50%+56px)] lg:w-[850px] xl:w-[1000px] xl:-translate-x-[calc(50%-60px)] 2xl:w-[1343px] 2xl:-translate-x-1/2",
+  "multi-tenancy":
+    "w-[112%] -translate-x-1/2 -translate-y-1/2 md:w-[440px] lg:w-[560px] xl:w-[720px] 2xl:w-[820px]",
 }
 
 interface IndexPictureSectionProps {

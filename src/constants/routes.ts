@@ -111,6 +111,7 @@ export const ROUTE: Record<string, Route<string> | URL> = {
   useCasesImproveCommunicationExperience:
     "/usecases/improve-communication-experience",
   useCasesMultiChannelNotifications: "/usecases/multi-channel-notifications",
+  useCasesMultiTenantNotifications: "/usecases/multi-tenant-notifications",
   useCasesUnifiedPlatform: "/usecases/unified-platform",
 
   // Legal

@@ -3,15 +3,16 @@ export const USE_CASE_SLUGS = [
   "content-management",
   "improve-communication-experience",
   "multi-channel-notifications",
+  "multi-tenant-notifications",
   "unified-platform",
 ] as const
 
 export type UseCaseSlug = (typeof USE_CASE_SLUGS)[number]
 
-/** Slugs rendered by the shared template; multi-channel has its own page. */
+/** Slugs rendered by the shared template; multi-channel and multi-tenant have their own pages. */
 export type TemplateUseCaseSlug = Exclude<
   UseCaseSlug,
-  "multi-channel-notifications"
+  "multi-channel-notifications" | "multi-tenant-notifications"
 >
 
 export type FeatureAnimation =
@@ -89,6 +90,7 @@ export interface IndexPictureSectionData {
     | "application"
     | "management"
     | "content"
+    | "multi-tenancy"
   readonly title: string
   readonly description: string
   readonly imageSide: "left" | "right"

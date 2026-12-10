@@ -138,6 +138,23 @@ export const INDEX_PICTURE_SECTIONS = [
       height: 1054,
     },
   },
+  {
+    id: "multi-tenancy",
+    title: "Multi-tenant notifications",
+    description:
+      "Give every customer their own notification experience. Manage tenant-specific Inbox feeds, preferences, branding, and providers from a single Novu project.",
+    imageSide: "right",
+    action: {
+      label: "Learn more",
+      href: "/usecases/multi-tenant-notifications/",
+    },
+    image: {
+      src: "/images/pages/usecases/index/multi-tenancy/illustration.png",
+      alt: "A tenant switcher with Acme selected above Acme's Inbox, alongside Globex, Kite, and Monolith.",
+      width: 1200,
+      height: 557,
+    },
+  },
 ] satisfies readonly IndexPictureSectionData[]
 
 export const INDEX_REQUIREMENTS_CTA = {

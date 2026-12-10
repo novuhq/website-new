@@ -1,6 +1,5 @@
 import { CTA, FAQ_SECTION } from "@/data/pages/usecase-multi-channel"
 
-import { Link } from "@/components/ui/link"
 import FAQ from "@/components/pages/faq"
 import Cta from "@/components/pages/home/cta"
 
@@ -10,6 +9,7 @@ import { MultiChannelDeliveryControls } from "./delivery-controls"
 import { MultiChannelHero } from "./hero"
 import { MultiChannelObservability } from "./observability"
 import { MultiChannelRouting } from "./routing"
+import { RichText } from "./shared"
 import { MultiChannelWhy } from "./why"
 import { MultiChannelWorkflowDemo } from "./workflow-demo"
 
@@ -25,24 +25,6 @@ const GAP = {
   observability: "mt-24 md:mt-28 lg:mt-40 xl:mt-63",
   faq: "mt-24 md:mt-28 lg:mt-40 xl:mt-63",
   cta: "mt-24 md:mt-28 lg:mt-32 xl:mt-61",
-}
-
-const INLINE_LINK = /(\[[^\]]+\]\([^)]+\))/
-const LINK_PARTS = /^\[([^\]]+)\]\(([^)]+)\)$/
-
-/** Renders the FAQ copy's [text](url) marks as links. */
-function RichText({ text }: { text: string }) {
-  return text.split(INLINE_LINK).map((part, index) => {
-    const link = LINK_PARTS.exec(part)
-
-    return link ? (
-      <Link className="inline" href={link[2]} size="none" key={index}>
-        {link[1]}
-      </Link>
-    ) : (
-      part
-    )
-  })
 }
 
 function MultiChannelPage() {

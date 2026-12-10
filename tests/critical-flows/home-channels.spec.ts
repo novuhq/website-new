@@ -22,12 +22,12 @@ test.describe("critical homepage channel journeys", () => {
     await installClipboardMock(page)
     await gotoCriticalPage(page, liveChannelContract.route)
 
-    const tabList = page.getByRole("tablist", {
-      name: "Communication channels",
-    })
-    await tabList
+    const channelTab = page
+      .getByRole("tablist", { name: "Communication channels" })
       .getByRole("tab", { name: liveChannelContract.channel, exact: true })
-      .click()
+    await expectReactHandlerReady(channelTab, "onClick")
+    await channelTab.click()
+    await expect(channelTab).toHaveAttribute("aria-selected", "true")
 
     const panel = page.getByRole("tabpanel", {
       name: liveChannelContract.channel,
@@ -43,6 +43,7 @@ test.describe("critical homepage channel journeys", () => {
     const copyButton = panel
       .getByRole("button")
       .filter({ hasText: liveChannelContract.command })
+    await expectReactHandlerReady(copyButton, "onClick")
     await copyButton.click()
     await expect(copyButton).toHaveAccessibleName("Command copied")
     await expectClipboardText(page, liveChannelContract.command)
