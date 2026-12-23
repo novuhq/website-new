@@ -24,6 +24,7 @@ const EXPLICIT_WEBSITE_SLUGS = new Set([
   "contributors",
   "digest",
   "directory",
+  "faq",
   "framework",
   "inbox",
   "oss-friends",

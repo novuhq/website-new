@@ -24,6 +24,10 @@ export const MARKDOWN_ROUTE_FAMILIES: readonly MarkdownRouteFamily[] = [
     pathnames: ["/pricing"],
   },
   {
+    name: "faq",
+    pathnames: ["/faq"],
+  },
+  {
     name: "connect",
     pathnames: ["/connect"],
   },

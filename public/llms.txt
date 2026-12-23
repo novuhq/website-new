@@ -60,6 +60,7 @@ How to connect an agent built with a specific framework to a specific channel. T
 
 - [Homepage](https://www.novu.co/): Connect your AI agents and products to customers. Start with `npx novu connect`. Markdown version: https://www.novu.co/index.md
 - [Pricing](https://www.novu.co/pricing/): Plans from Free (10K workflow runs/month) to Enterprise
+- [FAQ](https://www.novu.co/faq/): Answers about Notify, Connect, channels, hosting, security and pricing. Markdown version: https://www.novu.co/faq.md
 - [Connect](https://www.novu.co/connect/): Connect agents to Slack, Teams, email, and more
 - [MCP Server](https://www.novu.co/mcp/): Add notifications to any AI agent
 - [Copilot](https://www.novu.co/copilot/): Build workflows from natural language
