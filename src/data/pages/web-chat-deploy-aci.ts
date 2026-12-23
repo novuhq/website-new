@@ -41,8 +41,8 @@ export interface IDeployAciItem {
 // same copy at both breakpoints, only type sizes differ).
 export const DEPLOY_ACI_ITEMS: IDeployAciItem[] = [
   {
-    title: "Identity & subscribers",
-    body: "Every user identified and secured with HMAC. No auth or user store to build.",
+    title: "Identity and subscribers",
+    body: "Use your existing app authentication and short-lived signed subscriber tokens to identify users. Control who can message your agent with subscriber or context-based access rules.",
   },
   {
     title: "Conversation history",

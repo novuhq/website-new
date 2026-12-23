@@ -80,7 +80,7 @@ export const HERO_IMPLEMENT_PROMPT = `Add Novu Web Chat to my app so end users c
 
 Use @novu/react (useAgentChat + NovuProvider) following the docs at https://docs.novu.co/agents/channels/agent-chat. Build a production-quality chat UI with AI Elements (https://elements.ai-sdk.dev): render the message list from message.parts, a composer, reasoning and tool parts, and tool approvals via respondToAction. Match my app's existing styling and design system. Do not dump raw JSON.
 
-Wrap the UI in <NovuProvider> for the signed-in end user: read applicationIdentifier from an environment variable, pass the authenticated user's id as subscriberId from my existing auth, and pass subscriberHash if my app enables Novu subscriber HMAC. Follow my app's framework, routing, styling, and TypeScript conventions, place the chat in a sensible spot, and add no unnecessary wrappers.`
+Authenticate users with signed subscriber tokens following https://docs.novu.co/platform/sdks/authenticate-subscribers: add a server route that verifies the user with my existing auth, mints a short-lived token with @novu/api (novu.subscribers.tokens.create) using the authenticated user's id and NOVU_SECRET_KEY, and returns { token }, answering 401 when nobody is signed in. Never take the subscriber id from the request body or expose the secret key to the browser. Wrap the UI in <NovuProvider> with applicationIdentifier read from an environment variable and tokenEndpoint pointing to that route; do not pass subscriberId or subscriberHash. Follow my app's framework, routing, styling, and TypeScript conventions, place the chat in a sensible spot, and add no unnecessary wrappers.`
 
 export const HERO_DEFAULT_DOMAIN = "yourdomain.com"
 export const HERO_DEFAULT_COMPANY = "Your company"
