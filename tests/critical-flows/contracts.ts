@@ -205,10 +205,9 @@ export const careersContract = {
   ...monitorContract,
   id: "TC-LEAD-001",
   priority: "P1",
-  mode: "submit",
+  mode: "render",
   route: "/careers",
   heading: "Build the infrastructure behind every product update",
-  email: "critical-flow-careers@example.com",
-  success:
-    "Thanks. We received your note and will reach out if there is a fit.",
+  contactHeading: "Want to work with us?",
+  email: "hello@novu.co",
 } as const
