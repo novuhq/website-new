@@ -1,0 +1,13 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#faq-globe-clip)">
+<path d="M6.17304 11.0513C6.12089 10.9742 5.1597 9.48326 5.88859 7.99941C5.968 7.83704 6.46222 6.87467 7.48148 6.59141C8.99022 6.17304 10.0924 7.68059 10.8059 7.22548C11.6036 6.71704 10.4859 4.67022 11.4068 3.51704C12.1084 2.63881 13.6539 2.704 14.8237 2.8877" stroke-width="1.38667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M6.17304 11.0513C8.0563 10.531 9.26755 10.7858 10.0747 11.2587C11.1876 11.9105 11.267 12.8207 12.2222 12.9997C13.6006 13.2581 14.4077 11.5455 15.6296 11.7778C16.1973 11.8856 16.8883 12.4201 17.488 14.2157" stroke-width="1.38667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M9.52711 18.5689C9.70252 17.8827 9.80444 16.9772 9.33393 16.272C8.83259 15.5194 8.12385 15.6593 7.64859 14.8711C7.15318 14.0486 7.66518 13.4667 7.29659 12.445C6.95052 11.4862 6.15763 11.0536 5.56267 10.6187C4.57185 9.89452 3.34163 8.59081 2.37689 6.04504" stroke-width="1.38667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M18.5926 10C18.5926 14.7456 14.7456 18.5926 10 18.5926C5.25444 18.5926 1.40741 14.7456 1.40741 10C1.40741 5.25444 5.25444 1.40741 10 1.40741C14.7456 1.40741 18.5926 5.25444 18.5926 10Z" stroke-width="1.38667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+<defs>
+<clipPath id="faq-globe-clip">
+<rect width="20" height="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>

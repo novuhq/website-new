@@ -7,6 +7,7 @@ import { getChannels } from "./pages/channels"
 import { getComparison } from "./pages/comparison"
 import { getConnect } from "./pages/connect"
 import { getCustomers } from "./pages/customers"
+import { getFaq } from "./pages/faq"
 import { getIntegrations } from "./pages/integrations"
 import { getPricing } from "./pages/pricing"
 import { getStaticMarketingPage, getStaticSanityPage } from "./pages/static"
@@ -18,6 +19,7 @@ import { normalizePathname } from "./url"
 
 const PAGE_BUILDERS: MarkdownPageBuilder[] = [
   getPricing,
+  getFaq,
   getConnect,
   getAci,
   getBlogPost,

@@ -10,7 +10,7 @@ interface ISectionHeaderProps {
   /** First line, in the foreground color. */
   title: string
   /** Second line, dimmed. */
-  subtitle: string
+  subtitle?: string
   /** Sits on the title's baseline from `lg`, and under it below that. */
   description?: ReactNode
   descriptionClassName?: string
@@ -46,7 +46,7 @@ function SectionHeader({
           className="text-[2rem] leading-[1.2] font-normal tracking-plus-tight text-foreground md:text-[2.5rem] lg:text-5xl lg:leading-[1.2]"
         >
           {title}
-          <span className="block text-gray-50">{subtitle}</span>
+          {subtitle && <span className="block text-gray-50">{subtitle}</span>}
         </h2>
       </div>
       {description && (
