@@ -27,7 +27,7 @@ function Hero() {
           developers, product teams, and the millions of users they reach.
         </p>
         <Button className="mt-9" asChild>
-          <a href="#apply">See open roles</a>
+          <a href="#contact">Get in touch</a>
         </Button>
       </div>
     </section>

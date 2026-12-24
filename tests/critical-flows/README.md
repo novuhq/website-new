@@ -31,7 +31,7 @@ destination or business outcome changes.
 | `TC-CONNECT-001`     | P0       | Novu Connect setup → product         | Copy actions, signup, and template handoffs remain usable   |
 | `TC-INTEGRATION-001` | P0       | Find provider → integration detail   | Search, provider detail, and documentation handoff work     |
 | `TC-ACQ-001`         | P0       | Pricing plan selection               | Self-serve links and the enterprise scheduling handoff work |
-| `TC-LEAD-001`        | P1       | Careers interest application         | Validation, file upload, payload, and success state work    |
+| `TC-LEAD-001`        | P1       | Careers page → email contact         | The careers contact email is visible and linked             |
 
 Browser journeys run in desktop Chromium, Pixel-sized Chromium, desktop WebKit,
 and iPhone-sized WebKit. Each test also fails on unhandled application errors.
@@ -40,7 +40,7 @@ and iPhone-sized WebKit. Each test also fails on unhandled application errors.
 
 Tests must never create accounts, leads, applications, subscriptions, or waitlist
 registrations. Submission endpoints are intercepted in the browser, Notion forms use
-`@example.com`, and the careers CV is an in-memory fixture. Separate Node
+`@example.com`. Separate Node
 integration tests call the real Next.js form route handlers while replacing only
 their outbound Notion requests. Header authentication states use a
 test-only cookie that the application reads only when `CRITICAL_FLOW_TESTING=1`;
