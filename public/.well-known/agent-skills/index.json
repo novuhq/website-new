@@ -13,49 +13,49 @@
       "type": "archive",
       "description": "Author step content for Novu workflows defined in the Dashboard or generated/edited via the Novu MCP. Use when filling in step controls (subject, body, editorType, headers, body, conditions) for email, in-app, sms, push, chat, delay, digest, throttle, or HTTP Request steps.",
       "url": "/.well-known/agent-skills/novu-dashboard-workflows.tar.gz",
-      "digest": "sha256:138d284e3930295fed685acac40f01e8504703017eac64855607f1a11fe87bc4"
+      "digest": "sha256:bbd99fc780dfa7b63db081eea28a508158b3fc38a3526314bd00362f2a41f17c"
     },
     {
       "name": "novu-design-workflow",
       "type": "archive",
       "description": "Design notification workflows the Novu way — choose channels, set severity, decide when a workflow is critical, configure digests, and route based on subscriber state. Applies to BOTH dashboard-authored and code-first (`@novu/framework`) workflows. Use when planning a new workflow, deciding which channels to include, picking severity, configuring digest behavior, or matching a use case (order confirmation, payment failed, account suspended, comment, trial expiring, password reset, webhook fan-out, fetch-then-notify) to a proven template.",
       "url": "/.well-known/agent-skills/novu-design-workflow.tar.gz",
-      "digest": "sha256:1f40686d855b05e597a581fbab9d43041fcd0420dc84c9e63e94e7d8c112e5b8"
+      "digest": "sha256:06fb3210ac6e4fc47f8f8242f213984f112f65132e4f850110c22437ef903e52"
     },
     {
       "name": "novu-framework-integration",
       "type": "archive",
       "description": "Build code-first notification workflows with @novu/framework. Use when defining workflows in TypeScript (Zod / JSON Schema / Class Validator), composing channel steps (email, SMS, push, chat, in-app) with action steps (delay, digest, custom), exposing Step Controls for non-technical teammates, rendering React/Vue/Svelte Email templates, hosting the Bridge Endpoint inside Next.js, Express, NestJS, Remix, Nuxt, SvelteKit, H3, or AWS Lambda, syncing to Novu Cloud via CLI / GitHub Actions, securing production with HMAC, or implementing translations, hydration, multi-channel orchestration, and LLM-powered notification logic in code.",
       "url": "/.well-known/agent-skills/novu-framework-integration.tar.gz",
-      "digest": "sha256:8824bd3cc0e8d53bb9db30fabf9c7249f5978168007932943a1283c3d60a86b7"
+      "digest": "sha256:5e64a8af042828ec7a3eef9d0a3d079cd1681e4fce82e0e2ebc27eb3e9b1120b"
     },
     {
       "name": "novu-inbox-integration",
       "type": "archive",
       "description": "Integrate Novu's in-app notification inbox into web applications. Supports React, Next.js, and vanilla JavaScript. Includes the Inbox component (bell icon + notification feed), composable components (Bell, Notifications, InboxContent, Preferences), headless hooks, branded theming, custom render props, multi-tenancy via contexts, tabs, localization, and HMAC security. Use when adding an in-app notification center, bell icon, notification feed, real-time notification updates, or building a personalized and branded notification experience.",
       "url": "/.well-known/agent-skills/novu-inbox-integration.tar.gz",
-      "digest": "sha256:c110d94ec493f6d9cc43383a34cc009fcf2c5de7ddf1743778791876d06283fb"
+      "digest": "sha256:bf29bc3efd96bcafd7187709f7f58899bc2c7cc723ec95d23a95561a9899da6d"
     },
     {
       "name": "novu-manage-preferences",
       "type": "archive",
       "description": "Configure notification preferences in Novu at the workflow and subscriber level. Set default channel preferences (email, SMS, push, chat, in-app), mark preferences as read-only or subscriber-editable, and manage subscriber-specific overrides. Use when setting up notification opt-in/opt-out, configuring per-channel delivery preferences, or building a preferences management UI.",
       "url": "/.well-known/agent-skills/novu-manage-preferences.tar.gz",
-      "digest": "sha256:b2ac65a0f5e3862d1aef760dadcb458733db3259bf071bed1bad59dcd48e9802"
+      "digest": "sha256:a7a3bc97bd4384535358944d46d69cc9b2c944664bdcf0b002c69aa147d4c82b"
     },
     {
       "name": "novu-manage-subscribers",
       "type": "archive",
       "description": "Create, update, search, and delete subscribers in Novu. Manage topics for group-based notification targeting. Set subscriber credentials for push and chat channels. Use when managing notification recipients, creating subscriber records, organizing subscribers into topics, or configuring channel-specific credentials.",
       "url": "/.well-known/agent-skills/novu-manage-subscribers.tar.gz",
-      "digest": "sha256:75991c25f24ff7ff485efa4f3207e23a59f034a80a5981f3690cbcc88e397d80"
+      "digest": "sha256:fe173002c3cf56932b1bd41522c27ac6c9899ed6397729ba51b89c9aaece7688"
     },
     {
       "name": "novu-trigger-notification",
       "type": "archive",
       "description": "Trigger Novu notification workflows to send messages across email, SMS, push, chat, and in-app channels. Supports single triggers, bulk triggers, broadcast to all subscribers, topic-based targeting, and cancellation. Use when sending transactional notifications, alerts, or any event-driven messages.",
       "url": "/.well-known/agent-skills/novu-trigger-notification.tar.gz",
-      "digest": "sha256:f68b2c13618dc2f48827e61c6bbb787218dcd61540dcf46e148e6057be0d9b78"
+      "digest": "sha256:18640a3a79bdbb94d75f09577ad97319867069b5201d160ef6c0695113b64b90"
     }
   ]
 }
