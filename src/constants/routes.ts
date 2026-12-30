@@ -97,6 +97,7 @@ export const ROUTE: Record<string, Route<string> | URL> = {
   contactUs: "/contact-us",
   contributors: "https://github.com/novuhq/novu/graphs/contributors",
   digest: "/digest",
+  faq: "/faq",
   directory: "/directory",
   directoryHealthcare: "/directory/healthcare",
   directoryLinearInbox: "/directory/linear-inbox",
@@ -159,6 +160,7 @@ export const ROUTE: Record<string, Route<string> | URL> = {
   docsMcp: "https://docs.novu.co/platform/additional-resources/mcp",
   docsNotifications: "https://docs.novu.co/platform/sdks/react",
   docsOverview: "https://docs.novu.co/platform",
+  novuMeeting: "https://cal.com/team/novu/novu-meeting",
   docsProjectDifferences: "https://docs.novu.co/community/project-differences",
   docsProviders:
     "https://docs.novu.co/platform/integrations?utm_campaign=website",

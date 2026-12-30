@@ -59,6 +59,12 @@ export const SEO_DATA = {
     description: `Flexible pricing for companies and developers`,
     pathname: ROUTE.pricing as string,
   },
+  faq: {
+    title: `${config.projectName} FAQ | Notifications and Agent Communication`,
+    description:
+      "Find answers about Novu's notification and agent communication infrastructure, including multi-tenancy, workflows, providers, Inbox, authentication, pricing, and deployment.",
+    pathname: ROUTE.faq as string,
+  },
   integrationsSources: {
     title: `Workflow and Agent Runtime Integrations | ${config.projectName}`,
     description:

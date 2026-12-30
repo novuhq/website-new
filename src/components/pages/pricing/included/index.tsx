@@ -18,10 +18,10 @@ import {
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Reveal } from "@/components/ui/reveal"
 import Annotation from "@/components/pages/pricing/annotation"
 import BrandMarks from "@/components/pages/pricing/brand-marks"
 import { PRICING_CONTAINER } from "@/components/pages/pricing/container"
+import FeatureGrid from "@/components/pages/pricing/feature-grid"
 import SectionHeader from "@/components/pages/pricing/section-header"
 
 const ICONS = {
@@ -55,38 +55,15 @@ function Included({ className }: { className?: string }) {
         description={INCLUDED.description}
       />
 
-      <ul className="mt-10 grid grid-cols-2 md:grid-cols-3 lg:mt-14 lg:grid-cols-5">
-        {INCLUDED_FEATURES.map(({ title, description, icon, marks }, index) => {
-          const Icon = ICONS[icon]
-
-          return (
-            <li
-              key={title}
-              className="py-6 pr-4 lg:px-6 lg:py-7 lg:[&:nth-child(5n+1)]:pl-0"
-            >
-              <Reveal
-                className="group flex flex-col gap-4"
-                delay={(index % 5) * 60}
-              >
-                <Icon
-                  className="size-5 text-gray-60 transition-colors duration-300 group-hover:text-foreground"
-                  strokeWidth={1.2}
-                  aria-hidden
-                />
-                <div className="flex flex-col gap-1.5">
-                  <h3 className="flex flex-wrap items-center gap-2 text-sm font-medium tracking-[-0.01em] text-foreground">
-                    {title}
-                    {marks && <BrandMarks marks={marks} />}
-                  </h3>
-                  <p className="text-[0.8125rem] leading-normal text-gray-60">
-                    {description}
-                  </p>
-                </div>
-              </Reveal>
-            </li>
-          )
-        })}
-      </ul>
+      <FeatureGrid
+        className="mt-10 lg:mt-14"
+        items={INCLUDED_FEATURES.map(({ title, description, icon, marks }) => ({
+          title,
+          description,
+          Icon: ICONS[icon],
+          titleSuffix: marks && <BrandMarks marks={marks} />,
+        }))}
+      />
 
       <Annotation side="right" className="top-51">
         {noteLine1}
